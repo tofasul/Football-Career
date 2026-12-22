@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ddg7i0jbtbub7"]
+
+[ext_resource type="Script" uid="uid://bkolah640ryk8" path="res://scenes/players/player.gd" id="1_plyga"]
+[ext_resource type="Script" uid="uid://cfxwpcs3lu8s7" path="res://scenes/players/camera_2d.gd" id="2_ldeu4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g7b7a"]
+radius = 16.0
+
+[node name="player" type="CharacterBody2D" unique_id=1301193448]
+position = Vector2(900, 550)
+script = ExtResource("1_plyga")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2011422448]
+shape = SubResource("CircleShape2D_g7b7a")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1383562101]
+zoom = Vector2(0.9, 0.9)
+limit_left = 0
+limit_top = 0
+limit_right = 1800
+limit_bottom = 1100
+script = ExtResource("2_ldeu4")

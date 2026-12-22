@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dlv3wai1pbo2l"]
+
+[ext_resource type="Script" uid="uid://bt7rro27hg0sb" path="res://scenes/players/opponent.gd" id="1_bc3jn"]
+
+[node name="opponent" type="CharacterBody2D" unique_id=1715752625]
+script = ExtResource("1_bc3jn")
