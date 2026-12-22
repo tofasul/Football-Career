@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://ct2w8uucq4k13"]
+
+[ext_resource type="Script" uid="uid://ct1f2p3wp4330" path="res://scenes/main/pitch.gd" id="1_escp5"]
+
+[node name="Pitch" type="Node2D" unique_id=692614164]
+script = ExtResource("1_escp5")

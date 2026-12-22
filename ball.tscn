@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://bd3ffdefav4rh"]
+
+[ext_resource type="Script" uid="uid://cawosuax3kwr2" path="res://scenes/ball/ball.gd" id="1_oqv3d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g7b7a"]
+radius = 9.0
+
+[node name="ball" type="RigidBody2D" unique_id=1257856686]
+position = Vector2(950, 550)
+continuous_cd = 2
+script = ExtResource("1_oqv3d")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=454814162]
+position = Vector2(950, 550)
+shape = SubResource("CircleShape2D_g7b7a")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1627995388]
