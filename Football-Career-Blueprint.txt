@@ -1,0 +1,2060 @@
+⚽ FOOTBALL CAREER
+
+Complete Game Development Master Blueprint
+
+Engine: Godot 4.7.2
+Programming Language: GDScript
+Platform: Android
+Game Type: 2D Top-Down Football Player Career Simulation
+Development Approach: Hybrid (Manually Created Scenes + GDScript)
+Game Mode: Offline Single-Player
+Primary Match Format: 11-v-11
+Development Philosophy: Gameplay First, Modular Architecture, Data-Driven Systems, Android Optimization.
+
+---
+
+1. PROJECT VISION
+
+Football Career is a 2D top-down football simulation and player career game inspired by the depth of professional football career modes.
+
+The player creates one footballer and experiences an entire professional football journey.
+
+The player participates in real-time football matches, develops attributes, earns playing time, builds relationships with managers, receives transfer offers, competes in domestic and international competitions, wins trophies and eventually retires.
+
+The game combines two major experiences:
+
+1. Football Simulation: Responsive controls, realistic ball physics, intelligent teammates, opponents and complete football matches.
+2. Career Simulation: Player progression, club management, transfers, contracts, competitions, statistics and long-term career development.
+
+The game must have its own identity, interface, mechanics and presentation.
+
+Core Vision
+
+- One controllable footballer.
+- Full 11-v-11 matches.
+- Intelligent AI-controlled footballers.
+- Real-time football mechanics.
+- Meaningful player progression.
+- Multiple playable positions.
+- Clubs, leagues and competitions.
+- Transfer negotiations and contracts.
+- Career statistics and achievements.
+- Long-term career progression.
+- Reliable offline gameplay.
+- Optimized Android performance.
+
+Core Development Principles
+
+1. Gameplay quality takes priority over feature quantity.
+2. Every system must have a clearly defined responsibility.
+3. Systems must communicate through organized interfaces.
+4. Football mechanics must feel responsive and believable.
+5. AI must make decisions based on match situations.
+6. Player progression must have meaningful consequences.
+7. Career data must remain consistent across seasons.
+8. Android performance must be considered throughout development.
+9. Every major system must be tested before expansion.
+10. Existing functional architecture must not be unnecessarily rebuilt.
+
+---
+
+2. TECHNICAL ARCHITECTURE
+
+Before expanding the game, we must maintain an organized technical foundation.
+
+2.1 Architecture Philosophy
+
+The project will use a modular, data-driven architecture.
+
+The main systems should be independent enough to be developed, tested and improved without unnecessarily modifying unrelated systems.
+
+For example:
+
+- The player controller handles the controlled footballer's movement.
+- The ball controller handles ball movement and physical behavior.
+- The passing system handles passing decisions and execution.
+- The match manager handles match progression.
+- The career manager handles career progression.
+
+The systems communicate through clearly defined functions, signals and shared data structures.
+
+2.2 Proposed Project Structure
+
+The following is the intended architectural organization. It can be adapted to the existing project without rebuilding functioning scenes or scripts.
+
+res://
+
+├── assets/
+│   ├── players/
+│   ├── balls/
+│   ├── stadiums/
+│   ├── pitches/
+│   ├── kits/
+│   ├── club_logos/
+│   ├── ui/
+│   ├── animations/
+│   ├── audio/
+│   └── effects/
+
+├── scenes/
+│   ├── main/
+│   ├── stadium/
+│   ├── pitch/
+│   ├── players/
+│   ├── ball/
+│   ├── goalkeeper/
+│   ├── ui/
+│   ├── menus/
+│   ├── career/
+│   └── match/
+
+├── scripts/
+│   ├── core/
+│   │   ├── game_manager.gd
+│   │   ├── scene_manager.gd
+│   │   └── event_manager.gd
+│   │
+│   ├── gameplay/
+│   │   ├── player_controller.gd
+│   │   ├── ball_controller.gd
+│   │   ├── movement_system.gd
+│   │   ├── dribbling_system.gd
+│   │   ├── passing_system.gd
+│   │   ├── shooting_system.gd
+│   │   └── defending_system.gd
+│   │
+│   ├── ai/
+│   │   ├── ai_controller.gd
+│   │   ├── teammate_ai.gd
+│   │   ├── opponent_ai.gd
+│   │   ├── goalkeeper_ai.gd
+│   │   ├── positioning_system.gd
+│   │   └── tactical_system.gd
+│   │
+│   ├── match/
+│   │   ├── match_manager.gd
+│   │   ├── match_state.gd
+│   │   ├── referee_system.gd
+│   │   ├── rules_system.gd
+│   │   └── statistics_system.gd
+│   │
+│   ├── career/
+│   │   ├── career_manager.gd
+│   │   ├── player_data.gd
+│   │   ├── progression_system.gd
+│   │   ├── training_system.gd
+│   │   └── career_statistics.gd
+│   │
+│   ├── football_world/
+│   │   ├── club_manager.gd
+│   │   ├── league_manager.gd
+│   │   ├── competition_manager.gd
+│   │   ├── transfer_manager.gd
+│   │   └── schedule_manager.gd
+│   │
+│   ├── persistence/
+│   │   ├── save_manager.gd
+│   │   ├── load_manager.gd
+│   │   └── save_validator.gd
+│   │
+│   └── ui/
+│       ├── ui_manager.gd
+│       ├── menu_manager.gd
+│       └── hud_manager.gd
+
+├── data/
+│   ├── players/
+│   ├── clubs/
+│   ├── leagues/
+│   ├── competitions/
+│   ├── formations/
+│   └── settings/
+
+└── project.godot
+
+This is a target structure, not an instruction to create every file immediately.
+
+Files and folders should be introduced when their systems become necessary.
+
+2.3 Data Architecture
+
+Use structured resources or other appropriate data structures for:
+
+- Footballer attributes.
+- Player identities.
+- Club information.
+- Squad rosters.
+- Formations.
+- League information.
+- Competition rules.
+- Match statistics.
+- Career history.
+- Contracts.
+- Training results.
+
+Separate permanent data from temporary match data.
+
+For example:
+
+Permanent player data
+
+- Name.
+- Age.
+- Position.
+- Attributes.
+- Club.
+- Career statistics.
+
+Temporary match data
+
+- Current position.
+- Current stamina.
+- Ball possession.
+- Match rating.
+- Current tactical role.
+
+This separation prevents match-specific information from accidentally overwriting career information.
+
+2.4 Core Architecture Rules
+
+- Avoid unnecessary dependencies between systems.
+- Avoid giant scripts containing unrelated responsibilities.
+- Use signals for important gameplay events.
+- Use centralized managers only when their responsibility is clear.
+- Avoid creating unnecessary Autoload singletons.
+- Keep configuration values organized.
+- Use consistent naming conventions.
+- Avoid duplicated calculations.
+- Keep gameplay logic separate from visual presentation.
+- Make important systems independently testable.
+
+---
+
+3. DEVELOPMENT ROADMAP
+
+The project will follow 14 development phases.
+
+Each phase has features, dependencies, deliverables and completion criteria.
+
+PHASE 1 — GAME FOUNDATION
+
+Objective: Establish a complete football environment.
+
+1.1 Project Foundation
+
+- Godot project configuration.
+- Main scene.
+- Scene organization.
+- Initial game configuration.
+- Rendering settings.
+- Android orientation.
+- Input configuration.
+- Basic resource management.
+
+1.2 Football Pitch
+
+- Pitch dimensions.
+- Pitch boundaries.
+- Grass appearance.
+- Pitch markings.
+- Centre circle.
+- Centre spot.
+- Penalty areas.
+- Goal areas.
+- Penalty spots.
+- Corner arcs.
+- Goalposts.
+- Nets.
+
+1.3 Stadium Environment
+
+- Stadium structure.
+- Running track.
+- Spectator areas.
+- Stadium stands.
+- Entrance areas.
+- Stadium decorations.
+- Lighting foundations.
+- Background environment.
+
+1.4 Player Foundation
+
+- Player character.
+- Player identification.
+- Player appearance.
+- Team identification.
+- Player positioning.
+- Collision configuration.
+
+1.5 Camera System
+
+- Camera follow.
+- Camera smoothing.
+- Dynamic zoom.
+- Zoom limits.
+- Camera boundaries.
+- Camera positioning.
+- Android camera adaptation.
+
+1.6 Android Foundation
+
+- Landscape orientation.
+- Screen scaling.
+- Touch input foundations.
+- Responsive viewport.
+- Safe interface margins.
+- Device compatibility testing.
+
+Completion criteria:
+
+- Stadium loads correctly.
+- Pitch boundaries and markings work.
+- Player can exist in the environment.
+- Camera follows the player.
+- Camera limits function correctly.
+- The scene works on the target Android device.
+
+Deliverable: A stable, playable football environment.
+
+---
+
+PHASE 2 — PLAYER CONTROLS & FOOTBALL MECHANICS
+
+Objective: Build a complete and responsive football gameplay foundation.
+
+This phase receives special priority because every later football system depends on it.
+
+2.1 Player Movement
+
+- Idle.
+- Walking.
+- Running.
+- Sprinting.
+- Virtual joystick.
+- Sprint button.
+- Acceleration.
+- Deceleration.
+- Movement smoothing.
+- Turning.
+- Body orientation.
+- Movement direction.
+- Directional responsiveness.
+- Movement restrictions.
+- Player collision.
+
+Movement behavior:
+
+- Half joystick input: walking.
+- Full joystick input: normal running.
+- Full joystick input plus sprint: sprinting.
+- No joystick input: standing.
+- Direction changes should feel responsive.
+- Movement must remain predictable.
+
+2.2 Ball Physics
+
+- Ball creation.
+- Ball positioning.
+- Ball velocity.
+- Ball acceleration.
+- Ball friction.
+- Ball deceleration.
+- Ball collision.
+- Ball bounce.
+- Ball trajectory.
+- Ball settling.
+- Ball out-of-play detection.
+- Ball ownership.
+- Loose ball handling.
+
+2.3 Ball Control & Dribbling
+
+- Ball following.
+- Controlled dribbling.
+- Running with the ball.
+- Sprinting with the ball.
+- Close ball control.
+- First touch.
+- Receiving passes.
+- Directional first touch.
+- Ball control quality.
+- Ball protection.
+- Ball recovery.
+- Loose ball collection.
+- First-time actions.
+
+Ball control should depend on:
+
+- Player attributes.
+- Movement speed.
+- Incoming ball speed.
+- Incoming ball direction.
+- Pressure from opponents.
+- Player balance and control.
+
+2.4 Passing System
+
+- Normal ground pass.
+- Through pass.
+- Flick-and-hold through pass.
+- Directional passing.
+- Pass charging.
+- Pass power.
+- Pass accuracy.
+- Pass assistance.
+- Ground passes.
+- Lofted passes.
+- One-touch passes.
+- Passing under pressure.
+- Pass interception.
+- Pass trajectory.
+- Passing decisions.
+
+2.5 Shooting System
+
+- Shoot button.
+- Shooting power gauge.
+- Shot charging.
+- Shot release.
+- Shot direction.
+- Shot accuracy.
+- Shot trajectory.
+- Different shooting strengths.
+- Long-range shots.
+- Close-range finishing.
+- First-time shooting.
+- Shooting under pressure.
+- Finishing attributes.
+- Shot blocking.
+- Shot detection.
+
+2.6 Defensive Mechanics
+
+- Defensive movement.
+- Standing tackle.
+- Sliding tackle.
+- Interception.
+- Shoulder challenge.
+- Ball recovery.
+- Ball shielding.
+- Defensive positioning.
+- Defensive orientation.
+- Tackle timing.
+- Tackle success calculations.
+- Defensive pressure.
+
+2.7 Physical Mechanics
+
+- Stamina.
+- Sprint fatigue.
+- Recovery.
+- Acceleration.
+- Deceleration.
+- Physical contact.
+- Player balance.
+- Strength.
+- Fouls.
+- Physical challenges.
+
+2.8 Football Rules Foundations
+
+- Touchline detection.
+- Goal-line detection.
+- Ball out of play.
+- Basic foul detection.
+- Basic offside detection.
+- Free-kick positioning foundations.
+- Corner and throw-in detection.
+
+2.9 Match Feedback
+
+- Action feedback.
+- Pass feedback.
+- Shot feedback.
+- Tackle feedback.
+- Stamina feedback.
+- Ball possession feedback.
+- Button response feedback.
+
+Completion criteria:
+
+Every fundamental football action must work independently and together.
+
+Passing, receiving, dribbling, shooting and defending must produce predictable results.
+
+No major physics, collision or input problems should remain.
+
+Deliverable: A responsive football gameplay engine.
+
+---
+
+PHASE 3 — TEAMMATE & OPPONENT AI
+
+Objective: Transform the environment into a functioning football simulation.
+
+3.1 AI Architecture
+
+Create an AI decision-making framework.
+
+Each AI-controlled footballer should have:
+
+- Current role.
+- Tactical position.
+- Current objective.
+- Current action.
+- Movement target.
+- Ball awareness.
+- Teammate awareness.
+- Opponent awareness.
+- Decision-making logic.
+
+Use a combination of state machines, tactical rules and contextual decisions.
+
+3.2 Teammate AI
+
+Attacking behavior
+
+- Support the ball carrier.
+- Find open spaces.
+- Create passing lanes.
+- Make forward runs.
+- Move into dangerous areas.
+- Offer short passing options.
+- Make through-ball runs.
+- Create width.
+- Maintain attacking structure.
+
+Defensive behavior
+
+- Return to formation.
+- Track opposing players.
+- Mark opponents.
+- Cover dangerous spaces.
+- Press opponents.
+- Support defensive teammates.
+- Recover possession.
+- Protect defensive areas.
+
+3.3 Opponent AI
+
+Attacking behavior
+
+- Move into space.
+- Pass intelligently.
+- Make attacking runs.
+- Shoot when appropriate.
+- Support ball carriers.
+- Counterattack.
+- Exploit defensive gaps.
+
+Defensive behavior
+
+- Pressure the ball carrier.
+- Intercept passes.
+- Mark players.
+- Block shooting lanes.
+- Tackle appropriately.
+- Maintain formation.
+- Recover defensive positions.
+
+3.4 Goalkeeper AI
+
+- Goal positioning.
+- Ball tracking.
+- Shot prediction.
+- Goal-line movement.
+- Catching.
+- Parrying.
+- Diving.
+- Saving.
+- Collecting loose balls.
+- Distributing the ball.
+- Goal kicks.
+
+3.5 Formations
+
+- 4-3-3.
+- 4-4-2.
+- 4-2-3-1.
+- 3-5-2.
+- 4-1-4-1.
+
+Each formation should define:
+
+- Player positions.
+- Tactical responsibilities.
+- Attacking shape.
+- Defensive shape.
+- Movement behavior.
+
+3.6 Team Intelligence
+
+- Possession-based play.
+- Counterattacking.
+- High pressing.
+- Low defensive blocks.
+- Wide attacking.
+- Central attacking.
+- Defensive compactness.
+- Tactical transitions.
+- Formation adjustments.
+- Difficulty levels.
+
+3.7 AI Performance
+
+- Avoid unnecessary calculations.
+- Use appropriate update frequencies.
+- Reuse calculations where possible.
+- Avoid expensive decision-making every frame.
+- Prioritize nearby and relevant players.
+- Maintain stable performance with 22 footballers.
+
+Completion criteria:
+
+Both teams must be able to attack, defend, pass, move and maintain formations independently.
+
+The game must remain functional even when the controlled footballer is away from the ball.
+
+Deliverable: A functioning AI football simulation.
+
+---
+
+PHASE 4 — COMPLETE MATCH ENGINE
+
+Objective: Build a complete match from kick-off to full-time.
+
+4.1 Match State Machine
+
+Implement:
+
+- Pre-match.
+- Kick-off.
+- First half.
+- Goal scored.
+- Goal celebration.
+- Restart.
+- Half-time.
+- Second half.
+- Full-time.
+- Paused.
+- Match finished.
+
+Each state must control which actions are permitted.
+
+4.2 Match Clock
+
+- Match timer.
+- First-half timer.
+- Second-half timer.
+- Stoppage time.
+- Half-time duration.
+- Full-time detection.
+- Clock control.
+
+4.3 Match Interface Foundations
+
+- Scoreboard.
+- Match timer.
+- Team indicators.
+- Controlled player indicator.
+- Stamina bar.
+- Match notifications.
+- Pause interface.
+- Match statistics access.
+
+4.4 Goals
+
+- Goal detection.
+- Goal validation.
+- Score updates.
+- Goal notifications.
+- Celebrations.
+- Restart positioning.
+- Kick-off after goals.
+
+4.5 Football Rules
+
+- Kick-off.
+- Goal kicks.
+- Corner kicks.
+- Throw-ins.
+- Free kicks.
+- Penalties.
+- Offside.
+- Fouls.
+- Yellow cards.
+- Red cards.
+- Advantage.
+- Handball, if implemented.
+- Match restarts.
+
+4.6 Referee System
+
+- Foul detection.
+- Offside decisions.
+- Card decisions.
+- Free-kick decisions.
+- Penalty decisions.
+- Advantage decisions.
+- Match stoppages.
+
+4.7 Substitutions
+
+- Substitution selection.
+- Player replacement.
+- Tactical position preservation.
+- Substitution limits.
+- Substitution notifications.
+
+4.8 Match Statistics
+
+- Possession.
+- Passes.
+- Accurate passes.
+- Pass accuracy.
+- Shots.
+- Shots on target.
+- Goals.
+- Assists.
+- Tackles.
+- Interceptions.
+- Fouls.
+- Saves.
+- Corners.
+- Player performance.
+
+4.9 Match Results
+
+- Final score.
+- Match statistics.
+- Player performance.
+- Player rating.
+- Match result.
+- Winning team.
+- Losing team.
+- Draw detection.
+
+Completion criteria:
+
+A complete football match can be played from kick-off to full-time, including match rules, restarts, goals, statistics and results.
+
+Deliverable: A complete playable football match.
+
+---
+
+PHASE 5 — PLAYER IDENTITY & CAREER FOUNDATION
+
+Objective: Introduce the player's permanent identity and career progression.
+
+5.1 Player Creation
+
+- Player name.
+- Nationality.
+- Date of birth.
+- Height.
+- Weight.
+- Preferred foot.
+- Position.
+- Jersey number.
+- Appearance.
+- Skin and hair customization.
+- Player portrait.
+
+5.2 Football Positions
+
+Attackers
+
+- ST.
+- CF.
+- LW.
+- RW.
+
+Midfielders
+
+- CAM.
+- CM.
+- CDM.
+- LM.
+- RM.
+
+Defenders
+
+- LB.
+- RB.
+- CB.
+
+Goalkeeper
+
+- GK.
+
+Each position should have different attribute priorities and tactical responsibilities.
+
+5.3 Attribute System
+
+Pace
+
+- Acceleration.
+- Sprint speed.
+
+Shooting
+
+- Finishing.
+- Shot power.
+- Long shots.
+- Positioning.
+
+Passing
+
+- Short passing.
+- Long passing.
+- Vision.
+- Crossing.
+
+Dribbling
+
+- Ball control.
+- Agility.
+- Balance.
+- Dribbling.
+
+Defending
+
+- Tackling.
+- Marking.
+- Interceptions.
+- Defensive awareness.
+
+Physical
+
+- Strength.
+- Stamina.
+- Jumping.
+- Physicality.
+
+Mental
+
+- Reactions.
+- Composure.
+- Positioning.
+- Decision-making.
+
+5.4 Overall Rating
+
+- Position-dependent rating.
+- Attribute weighting.
+- Rating calculations.
+- Overall rating changes.
+- Position-specific ratings.
+
+Overall rating should not simply be the average of every attribute.
+
+5.5 Player Progression
+
+- Match experience.
+- Training experience.
+- Attribute improvements.
+- Skill development.
+- Potential.
+- Age progression.
+- Development curves.
+- Position-specific development.
+- Skill specialization.
+- Attribute limits.
+
+5.6 Career Statistics
+
+- Appearances.
+- Starts.
+- Substitute appearances.
+- Goals.
+- Assists.
+- Clean sheets.
+- Pass accuracy.
+- Shots.
+- Shots on target.
+- Tackles.
+- Interceptions.
+- Match ratings.
+- Trophies.
+- Awards.
+
+Separate statistics by:
+
+- Career.
+- Season.
+- Club.
+- Competition.
+
+5.7 Player Performance Rating
+
+Develop a match rating system based on position and performance.
+
+Examples:
+
+- Goals.
+- Assists.
+- Passing.
+- Defensive contributions.
+- Chances created.
+- Possession losses.
+- Tackles.
+- Position-specific responsibilities.
+
+Completion criteria:
+
+A player must have a persistent identity, attributes, overall rating, progression and career statistics.
+
+Deliverable: A functional footballer career data system.
+
+---
+
+PHASE 6 — CLUB, SQUAD & FOOTBALL WORLD
+
+Objective: Create the football world in which the player competes.
+
+6.1 Club Database
+
+Each club should contain:
+
+- Club ID.
+- Club name.
+- Logo.
+- Country.
+- League.
+- Reputation.
+- Financial status.
+- Stadium.
+- Club colors.
+- Home kit.
+- Away kit.
+- Squad.
+- Manager.
+- Tactical identity.
+
+6.2 Footballer Database
+
+AI footballers should have:
+
+- Unique IDs.
+- Names.
+- Ages.
+- Positions.
+- Attributes.
+- Overall ratings.
+- Potential.
+- Nationalities.
+- Club affiliations.
+- Contracts.
+- Squad roles.
+
+6.3 Squad Management
+
+- Starting XI.
+- Substitute players.
+- Reserve players.
+- Squad depth.
+- Position suitability.
+- Player selection.
+- Formation selection.
+- Squad rotation.
+
+6.4 Club Management AI
+
+- Team selection.
+- Tactical decisions.
+- Squad management.
+- Transfer interests.
+- Player recruitment.
+- Contract renewals.
+- Financial decisions.
+
+6.5 League System
+
+- League database.
+- League participants.
+- Fixtures.
+- Home and away matches.
+- League standings.
+- Points.
+- Goal difference.
+- Goals scored.
+- Goals conceded.
+- Wins.
+- Draws.
+- Losses.
+- Promotion.
+- Relegation.
+- League champions.
+
+6.6 Competition System
+
+- Domestic leagues.
+- Domestic cups.
+- International club competitions.
+- Group stages.
+- Knockout rounds.
+- Semi-finals.
+- Finals.
+- Competition schedules.
+- Competition statistics.
+- Trophy records.
+
+6.7 Football World Simulation
+
+Matches not directly played by the user must be simulated.
+
+The simulation should update:
+
+- Results.
+- League standings.
+- Club performance.
+- Player statistics.
+- Competition progression.
+- Squad availability.
+
+Use a suitable lightweight simulation model rather than running a full real-time 22-player match for every unplayed fixture.
+
+Completion criteria:
+
+The football world must operate independently and consistently, with functioning clubs, squads, fixtures, leagues and competitions.
+
+Deliverable: A functioning football world.
+
+---
+
+PHASE 7 — TRANSFERS & CONTRACT SYSTEM
+
+Objective: Allow the player to build a career across different clubs.
+
+7.1 Transfer Interest
+
+- Club interest.
+- Player reputation.
+- Performance evaluation.
+- Position requirements.
+- Club suitability.
+- Transfer eligibility.
+
+7.2 Transfer Offers
+
+- Transfer invitations.
+- Transfer offers.
+- Club negotiations.
+- Offer evaluation.
+- Offer acceptance.
+- Offer rejection.
+- Transfer deadlines.
+
+7.3 Contracts
+
+- Salary.
+- Contract duration.
+- Contract renewal.
+- Contract expiry.
+- Signing bonuses.
+- Performance bonuses.
+- Release clauses.
+- Contract termination.
+
+7.4 Loan Deals
+
+- Loan offers.
+- Loan duration.
+- Loan club.
+- Playing-time expectations.
+- Loan completion.
+- Return to parent club.
+
+7.5 Transfer Windows
+
+- Summer transfer window.
+- Winter transfer window.
+- Transfer deadlines.
+- Registration rules.
+- Transfer eligibility.
+
+7.6 Career Decisions
+
+The player should be able to consider:
+
+- Playing opportunities.
+- Club reputation.
+- Competition level.
+- Salary.
+- Contract duration.
+- Manager expectations.
+- Club objectives.
+- Career development.
+
+Completion criteria:
+
+The player can receive offers, negotiate contracts, transfer clubs and maintain an accurate career history.
+
+Deliverable: A functional transfer and contract system.
+
+---
+
+PHASE 8 — CAREER MANAGEMENT & IMMERSION
+
+Objective: Make the career feel like a professional footballer's life.
+
+8.1 Career Dashboard
+
+- Player information.
+- Current club.
+- Overall rating.
+- Position.
+- Season statistics.
+- Upcoming fixtures.
+- Recent performances.
+- Current objectives.
+- Career notifications.
+
+8.2 Manager Relationship
+
+- Manager trust.
+- Manager expectations.
+- Starting XI selection.
+- Substitute selection.
+- Playing-time evaluation.
+- Performance feedback.
+- Tactical instructions.
+
+8.3 Training System
+
+- Training sessions.
+- Training schedules.
+- Attribute development.
+- Position-specific training.
+- Skill specialization.
+- Training performance.
+- Fatigue management.
+- Recovery.
+
+8.4 Player Objectives
+
+- Score goals.
+- Create assists.
+- Complete passes.
+- Win tackles.
+- Maintain match ratings.
+- Help the team win.
+- Achieve season targets.
+
+8.5 Player Morale
+
+- Playing time.
+- Match performances.
+- Manager relationship.
+- Contract satisfaction.
+- Team results.
+- Transfer interest.
+
+8.6 Career Events
+
+- Media interviews.
+- Player awards.
+- Club announcements.
+- Manager conversations.
+- Contract discussions.
+- Injury reports.
+- Transfer news.
+- Career milestones.
+
+8.7 Matchday Experience
+
+Pre-match
+
+- Team announcement.
+- Starting lineup.
+- Match objectives.
+- Opponent information.
+- Stadium introduction.
+
+During the match
+
+- Substitution notifications.
+- Tactical instructions.
+- Match events.
+- Performance objectives.
+
+Half-time
+
+- Match statistics.
+- Manager feedback.
+- Performance evaluation.
+
+Post-match
+
+- Match rating.
+- Performance summary.
+- Manager feedback.
+- Statistics.
+- Experience earned.
+- Career progression.
+
+8.8 Injuries & Recovery
+
+- Injury probability.
+- Injury severity.
+- Recovery duration.
+- Training restrictions.
+- Match availability.
+- Recovery management.
+
+8.9 Retirement
+
+- Retirement decisions.
+- Career completion.
+- Final career statistics.
+- Trophies and achievements.
+- Career history.
+- Final player profile.
+
+Completion criteria:
+
+The player must experience meaningful career decisions, manager interactions, objectives, progression and long-term consequences.
+
+Deliverable: A complete professional career experience.
+
+---
+
+PHASE 9 — GRAPHICS, ANIMATION, AUDIO & PRESENTATION
+
+Objective: Improve the visual and audio quality without compromising gameplay or Android performance.
+
+9.1 Player Animations
+
+- Idle.
+- Walking.
+- Running.
+- Sprinting.
+- Turning.
+- Dribbling.
+- Passing.
+- Shooting.
+- Tackling.
+- Sliding.
+- Jumping.
+- Celebrating.
+- Goalkeeper movement.
+- Goalkeeper saves.
+
+9.2 Animation Integration
+
+- Animation state management.
+- Directional animation.
+- Movement synchronization.
+- Action transitions.
+- Animation blending where appropriate.
+- Ball interaction synchronization.
+- Animation priority.
+
+Animations must never unnecessarily delay responsive football controls.
+
+9.3 Stadium Presentation
+
+- Spectator areas.
+- Crowd animations.
+- Stadium atmosphere.
+- Floodlights.
+- Day and night matches.
+- Weather effects.
+- Pitch details.
+- Stadium decorations.
+- Crowd reactions.
+
+9.4 Audio
+
+- Ball kicking.
+- Ball bouncing.
+- Footsteps.
+- Referee whistle.
+- Crowd ambience.
+- Goal celebrations.
+- Menu sounds.
+- Match atmosphere.
+- Commentary, if practical.
+
+9.5 Visual Effects
+
+- Ball shadows.
+- Player shadows.
+- Shot effects.
+- Goal effects.
+- Screen transitions.
+- Match notifications.
+- Weather effects.
+- Visual action feedback.
+
+Completion criteria:
+
+The game should have coherent visual presentation, smooth animations and appropriate sound effects while maintaining performance.
+
+Deliverable: A polished football presentation system.
+
+---
+
+PHASE 10 — USER INTERFACE & MENU SYSTEM
+
+Objective: Connect every game system through a complete Android-friendly interface.
+
+10.1 Main Menu
+
+- New Career.
+- Continue Career.
+- Load Career.
+- Settings.
+- Credits.
+- Exit.
+
+10.2 Career Interface
+
+- Home.
+- My Player.
+- Squad.
+- Club.
+- Competitions.
+- Fixtures.
+- Statistics.
+- Training.
+- Transfers.
+- Achievements.
+- Career History.
+- Player Development.
+
+10.3 Player Profile
+
+- Player portrait.
+- Name.
+- Age.
+- Nationality.
+- Position.
+- Overall rating.
+- Attributes.
+- Preferred foot.
+- Club.
+- Career statistics.
+
+10.4 Club Interface
+
+- Club information.
+- Club squad.
+- Starting XI.
+- Substitutes.
+- Formation.
+- League position.
+- Club statistics.
+- Competition progress.
+
+10.5 Match Interface
+
+- Virtual joystick.
+- Sprint button.
+- Shoot button.
+- Pass button.
+- Through-pass button.
+- Tackle button.
+- Player indicator.
+- Stamina bar.
+- Scoreboard.
+- Match timer.
+- Mini-map.
+- Match notifications.
+- Pause menu.
+- Match statistics.
+
+10.6 Android Interface Standards
+
+- Touch-friendly controls.
+- Responsive layouts.
+- Consistent scaling.
+- Appropriate safe areas.
+- Readable text.
+- Comfortable button spacing.
+- Landscape optimization.
+- Consistent navigation.
+- Clear visual feedback.
+- Smooth menu transitions.
+
+Completion criteria:
+
+Every important game system must be accessible through a coherent and functional interface.
+
+Deliverable: A complete game interface.
+
+---
+
+PHASE 11 — SAVE SYSTEM & DATA PERSISTENCE
+
+Objective: Make career progression permanent and reliable.
+
+The data architecture must anticipate saving from the beginning of career development.
+
+11.1 Save Data
+
+- Player identity.
+- Player attributes.
+- Player progression.
+- Player statistics.
+- Current club.
+- Contract information.
+- Club information.
+- Squad information.
+- League standings.
+- Competition progress.
+- Fixture results.
+- Career history.
+- Achievements.
+- Settings.
+
+11.2 Save Management
+
+- New career creation.
+- Manual saving.
+- Automatic saving.
+- Multiple save slots.
+- Load career.
+- Delete career.
+- Save confirmation.
+- Save timestamps.
+
+11.3 Data Integrity
+
+- Data validation.
+- Missing data handling.
+- Invalid save detection.
+- Backup protection.
+- Save versioning.
+- Data migration.
+- Recovery mechanisms.
+
+11.4 Reliability
+
+- Save at appropriate career milestones.
+- Protect important match results.
+- Avoid saving incomplete transactions.
+- Avoid duplicate match results.
+- Prevent accidental career resets.
+
+Completion criteria:
+
+A career must be saved, closed, reopened and continued without losing or corrupting its progression.
+
+Deliverable: A reliable career persistence system.
+
+---
+
+PHASE 12 — GAME SETTINGS & ACCESSIBILITY
+
+Objective: Give players control over their gameplay experience.
+
+Settings
+
+- Sound volume.
+- Music volume.
+- Crowd volume.
+- Graphics quality.
+- Camera zoom.
+- Camera sensitivity.
+- Control sensitivity.
+- Button layout.
+- Button size.
+- Vibration.
+- Language.
+- Match duration.
+- Difficulty.
+- Display settings.
+
+Gameplay Accessibility
+
+- Adjustable controls.
+- Clear button feedback.
+- Readable interface.
+- Suitable touch targets.
+- Multiple control layouts where practical.
+- Adjustable difficulty.
+
+Completion criteria:
+
+Settings must work, remain saved and be accessible without disrupting gameplay.
+
+Deliverable: A configurable Android game.
+
+---
+
+PHASE 13 — OPTIMIZATION, TESTING & QUALITY ASSURANCE
+
+Objective: Prepare the complete game for stable performance and release.
+
+13.1 Gameplay Testing
+
+- Movement.
+- Dribbling.
+- Passing.
+- Shooting.
+- First touch.
+- Ball physics.
+- Defensive mechanics.
+- Player collisions.
+- AI decisions.
+- Goalkeeper behavior.
+- Match rules.
+- Referee decisions.
+- Match statistics.
+- Player ratings.
+
+13.2 Career Testing
+
+- Player creation.
+- Attribute development.
+- Training.
+- Manager trust.
+- Match objectives.
+- Player statistics.
+- Transfers.
+- Contracts.
+- Club changes.
+- League progression.
+- Competition progression.
+- Retirement.
+
+13.3 Save Testing
+
+- Save creation.
+- Save loading.
+- Multiple slots.
+- Interrupted saves.
+- Invalid data.
+- Version compatibility.
+- Career continuation.
+- Long-term progression.
+
+13.4 Android Performance
+
+- Stable frame rate.
+- Memory usage.
+- CPU usage.
+- Battery consumption.
+- Touch responsiveness.
+- Loading time.
+- Rendering performance.
+- Collision performance.
+- AI update performance.
+- Resource management.
+
+13.5 Performance Targets
+
+Initial engineering targets:
+
+- Aim for stable 60 FPS on supported devices.
+- Provide a reduced graphics/performance mode for weaker devices.
+- Avoid unnecessary per-frame calculations.
+- Keep memory consumption predictable.
+- Minimize loading interruptions.
+- Test long gameplay sessions.
+- Ensure touch input remains responsive under load.
+
+Targets must be measured on actual hardware, not assumed.
+
+13.6 Complete Career Testing
+
+Test multiple seasons, including:
+
+- League progression.
+- Transfer windows.
+- Club changes.
+- Player development.
+- Age progression.
+- Competition results.
+- Statistics.
+- Contracts.
+- Save/load continuity.
+
+Completion criteria:
+
+No critical gameplay, career, save or performance bugs should remain.
+
+Deliverable: A stable, optimized release candidate.
+
+---
+
+PHASE 14 — FINAL RELEASE
+
+Objective: Package and deliver the complete Android football career game.
+
+14.1 Release Preparation
+
+- Final project configuration.
+- Application name.
+- Application icon.
+- Package identifier.
+- Version number.
+- Android export settings.
+- Release signing.
+- APK generation.
+- Installation testing.
+
+14.2 Final Verification
+
+- Install APK.
+- Launch game.
+- Create career.
+- Play complete match.
+- Save career.
+- Close application.
+- Reopen career.
+- Verify progression.
+- Test different screen resolutions.
+- Verify performance.
+
+14.3 Final Deliverables
+
+- Complete Android football career game.
+- Installable APK.
+- Main menu.
+- Career system.
+- Player development.
+- Real-time 11-v-11 gameplay.
+- Teammate and opponent AI.
+- Club and league systems.
+- Transfer system.
+- Competition system.
+- Career statistics.
+- Persistent saves.
+- Animations.
+- Sound.
+- Settings.
+- Optimized Android performance.
+
+Completion criteria:
+
+The game must install, launch, function, save and continue a complete career reliably.
+
+Final deliverable: Football Career — Complete Android Release.
+
+---
+
+4. SYSTEM DEPENDENCIES
+
+Development must follow actual technical dependencies.
+
+System| Required foundation
+Player animations| Player controller and action states
+Ball control| Player movement and ball physics
+Passing| Ball control and directional input
+Receiving| Ball physics and player-ball interaction
+Shooting| Ball physics and shooting input
+Tackling| Player movement and collision
+Teammate AI| Player movement, ball and team data
+Opponent AI| Ball, movement and defensive mechanics
+Goalkeeper AI| Ball physics and goal geometry
+Match rules| Match state and ball boundaries
+Match statistics| Match events and player identities
+Player ratings| Match statistics
+Player progression| Player attributes and experience
+Club management| Player and club databases
+Transfers| Clubs, players and contracts
+League simulation| Clubs, fixtures and results
+Career objectives| Match events and career data
+Save system| Stable data schemas
+Career interface| Career, club and match systems
+
+Important architectural distinction
+
+Some infrastructure should be prepared early even if its full implementation comes later.
+
+For example:
+
+- Save-compatible data structures should exist when player career data is introduced.
+- UI foundations should exist early for testing.
+- Match events should be designed before statistics depend on them.
+- Club IDs and player IDs should remain stable throughout career progression.
+
+This prevents expensive architectural changes later.
+
+---
+
+5. DEVELOPMENT MILESTONES
+
+The project will use milestones rather than relying only on phase numbers.
+
+Milestone A — Playable Football Foundation
+
+- Football environment.
+- Player movement.
+- Ball physics.
+- Dribbling.
+- Passing.
+- Shooting.
+- Defending.
+
+Milestone B — Functional Football Simulation
+
+- Teammate AI.
+- Opponent AI.
+- Formations.
+- Goalkeeper.
+- Team behavior.
+- Match rules.
+
+Milestone C — Complete Match Experience
+
+- Kick-off.
+- Match clock.
+- Goals.
+- Referee.
+- Half-time.
+- Full-time.
+- Match statistics.
+
+Milestone D — Player Career
+
+- Player creation.
+- Attributes.
+- Overall rating.
+- Progression.
+- Statistics.
+- Training.
+
+Milestone E — Football World
+
+- Clubs.
+- Squads.
+- Leagues.
+- Competitions.
+- Fixtures.
+- Transfers.
+- Contracts.
+
+Milestone F — Professional Career Experience
+
+- Career dashboard.
+- Manager relationship.
+- Objectives.
+- Matchday experience.
+- Reputation.
+- Awards.
+- Retirement.
+
+Milestone G — Complete Game
+
+- Interface.
+- Saving.
+- Animations.
+- Audio.
+- Settings.
+- Optimization.
+- Testing.
+- Android release.
+
+---
+
+6. TESTING AND COMPLETION RULES
+
+A feature is not complete merely because the code has been written.
+
+Every feature must pass four stages.
+
+Stage 1 — Implementation
+
+- Create or modify the required scene.
+- Write the necessary scripts.
+- Integrate the feature.
+- Connect required systems.
+
+Stage 2 — Functional Testing
+
+- Test normal behavior.
+- Test edge cases.
+- Test incorrect input.
+- Test interactions with existing systems.
+
+Stage 3 — Integration Testing
+
+- Verify that connected systems still work.
+- Check for conflicting behavior.
+- Check for regressions.
+- Test on the actual game scene.
+
+Stage 4 — Completion
+
+- Confirm expected behavior.
+- Confirm no major bugs.
+- Confirm Android compatibility where relevant.
+- Document the completed feature.
+
+Only then should we move to the next dependent system.
+
+---
+
+7. ANDROID DEVELOPMENT STRATEGY
+
+Android is the primary platform, not a secondary export target.
+
+Input
+
+- Virtual joystick.
+- Touch buttons.
+- Responsive touch areas.
+- Adjustable control sizes.
+- Consistent input detection.
+
+Rendering
+
+- Efficient 2D rendering.
+- Appropriate texture sizes.
+- Controlled visual effects.
+- Limited unnecessary transparency.
+- Optimized animation resources.
+
+AI
+
+- Efficient update intervals.
+- Avoid unnecessary calculations.
+- Avoid excessive physics queries.
+- Optimize 22-player processing.
+
+Memory
+
+- Load assets when needed.
+- Reuse resources.
+- Avoid unnecessary duplicate textures.
+- Release unused resources appropriately.
+
+Testing
+
+- Test the target Android device.
+- Test weaker hardware where possible.
+- Test long sessions.
+- Test device rotation restrictions.
+- Test different screen ratios.
+- Test application interruptions.
+
+---
+
+8. DEVELOPMENT WORKING RULES
+
+These rules apply to every development session.
+
+Rule 1 — Follow the Roadmap
+
+Do not introduce unnecessary features that distract from the current development milestone.
+
+Rule 2 — One System at a Time
+
+Develop, test and stabilize each feature before expanding it.
+
+Rule 3 — Preserve Existing Architecture
+
+Do not rebuild functioning systems without a technical reason.
+
+Rule 4 — Complete Updated Scripts
+
+When modifying an existing script, provide its complete updated version rather than disconnected code fragments.
+
+Rule 5 — Exact Scene Instructions
+
+Explain:
+
+- Which scene to open.
+- Which node to select.
+- Which node to create.
+- Where to place it.
+- Which script to create.
+- Which script to replace.
+- Which inspector properties to configure.
+
+Rule 6 — Explain Technical Decisions
+
+Explain what the implementation does and why the chosen approach is appropriate.
+
+Rule 7 — No Untested Assumptions
+
+Do not claim that a feature works without testing or obtaining confirmation from the user.
+
+Rule 8 — Protect Existing Features
+
+When changing a script, identify possible effects on connected systems.
+
+Rule 9 — Android First
+
+All gameplay controls and interfaces must be designed for Android.
+
+Rule 10 — Maintain Project Continuity
+
+Keep track of:
+
+- Completed systems.
+- Current implementation.
+- Existing scene structure.
+- Important script dependencies.
+- Known bugs.
+- Current development milestone.
+- Next development task.
+
+Rule 11 — No Premature Expansion
+
+Do not build advanced career systems while fundamental gameplay systems remain unstable.
+
+Rule 12 — Performance Matters
+
+Avoid implementations that create unnecessary CPU, GPU or memory costs.
+
+---
+
+9. DEVELOPMENT SESSION PROTOCOL
+
+Every development task should follow this structure.
+
+A. Current Objective
+
+Explain the exact feature being developed.
+
+B. Existing Implementation
+
+Identify which existing scenes, nodes and scripts are relevant.
+
+C. Required Changes
+
+List new files, modified files and node changes.
+
+D. Implementation
+
+Provide complete code and precise setup instructions.
+
+E. Testing
+
+Explain exactly how to test the feature.
+
+F. Expected Result
+
+Describe what should happen when testing.
+
+G. Troubleshooting
+
+Explain likely errors and how to diagnose them.
+
+H. Completion Status
+
+Record whether the feature is:
+
+- Not started.
+- In progress.
+- Implemented.
+- Tested.
+- Completed.
+
+Never mark an untested feature as completed.
+
+---
+
+10. IMMEDIATE DEVELOPMENT PRIORITIES
+
+The first active development milestone is Phase 2.
+
+The following is the intended development sequence:
+
+1. First touch and receiving.
+2. Directional ball control.
+3. Ball settling and loose balls.
+4. Pass accuracy and assistance.
+5. Lofted passing.
+6. Shot accuracy and finishing.
+7. Standing tackle.
+8. Sliding tackle.
+9. Interceptions.
+10. Stamina system.
+11. Fouls and physical challenges.
+12. Complete football mechanics testing.
+
+Each task must be integrated with existing systems instead of creating unnecessary replacements.
+
+Once Phase 2 is complete, proceed to teammate and opponent AI.
+
+---
+
+11. PROJECT SCOPE & REALISTIC EXPECTATIONS
+
+The complete game is ambitious.
+
+We should distinguish between essential features and advanced features.
+
+Essential Release Features
+
+- Responsive football gameplay.
+- Full 11-v-11 matches.
+- Teammate and opponent AI.
+- Complete match rules.
+- Player creation.
+- Player progression.
+- Clubs and squads.
+- League and competition progression.
+- Transfers and contracts.
+- Career statistics.
+- Reliable save/load.
+- Functional Android interface.
+
+Advanced Features
+
+- Detailed manager relationships.
+- Extensive media interactions.
+- Advanced tactical adaptation.
+- Detailed player personalities.
+- Complex injury simulation.
+- Advanced weather systems.
+- Commentary.
+- Sophisticated crowd reactions.
+- Extensive career events.
+
+Advanced features should be introduced after the essential game is stable.
+
+The initial release should prioritize a complete, reliable career experience rather than an enormous number of unfinished features.
+
+---
+
+12. FINAL PROJECT VISION
+
+Football Career should become a complete offline Android football career simulation.
+
+The player will:
+
+1. Create an individual footballer.
+2. Begin a professional career.
+3. Participate in real-time football matches.
+4. Control the footballer during 11-v-11 games.
+5. Compete alongside intelligent teammates.
+6. Face intelligent opposing teams.
+7. Develop football attributes.
+8. Earn playing time and manager trust.
+9. Build a professional reputation.
+10. Receive offers from other clubs.
+11. Negotiate contracts and transfers.
+12. Compete in leagues and cup competitions.
+13. Win individual and team awards.
+14. Build a long-term career history.
+15. Eventually retire.
+
+The game must combine responsive top-down football gameplay with meaningful career simulation.
+
+DEVELOPMENT PHILOSOPHY
+
+Gameplay First.
+
+Intelligent Football.
+
+Meaningful Progression.
+
+Modular Architecture.
+
+Immersive Career.
+
+Reliable Android Performance.
+
+One System at a Time.
+
+One Milestone at a Time.
+
+One Phase at a Time.
+
+Until we build a complete Football Career experience. ⚽
