@@ -2,5 +2,11 @@
 
 [ext_resource type="Script" uid="uid://bt7rro27hg0sb" path="res://scenes/players/opponent.gd" id="1_bc3jn"]
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g7b7a"]
+radius = 16.0
+
 [node name="opponent" type="CharacterBody2D" unique_id=1715752625]
 script = ExtResource("1_bc3jn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=532886523]
+shape = SubResource("CircleShape2D_g7b7a")

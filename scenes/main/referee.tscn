@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://du87oa8loa7qk"]
+
+[ext_resource type="Script" uid="uid://tfay3fsca37g" path="res://scenes/main/referee.gd" id="1_p3e08"]
+
+[node name="Referee" type="Node2D" unique_id=273559832]
+script = ExtResource("1_p3e08")

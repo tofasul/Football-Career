@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cg3xr3k7i0lb1"]
+
+[ext_resource type="Script" uid="uid://d0uirwpydowbj" path="res://opponent_teammate.gd" id="1_w1mba"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_w1mba"]
+radius = 16.0
+
+[node name="opponent" type="CharacterBody2D" unique_id=1715752625]
+script = ExtResource("1_w1mba")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=285603270]
+shape = SubResource("CircleShape2D_w1mba")
