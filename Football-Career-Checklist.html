@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Football Career — Master Roadmap Checklist</title>
+<style>
+  :root {
+    --bg: #0b1220;
+    --card: #162033;
+    --card-2: #1d2b43;
+    --line: #2a3a54;
+    --line-soft: #223149;
+    --text: #e6edf7;
+    --muted: #92a4be;
+    --dim: #6f819b;
+    --green: #22c55e;
+    --green-2: #4ade80;
+    --green-dim: #14532d;
+    --green-bg: #102b1b;
+    --blue: #93c5fd;
+    --blue-2: #60a5fa;
+    --blue-dim: #1e3a8a;
+    --blue-bg: #142747;
+    --amber: #fcd34d;
+    --amber-dim: #92400e;
+    --amber-bg: #35270a;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 500px at 15% -10%, rgba(30, 64, 175, 0.22), transparent 60%),
+      radial-gradient(900px 420px at 95% 0%, rgba(22, 101, 52, 0.18), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+    -webkit-text-size-adjust: 100%;
+  }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 12px; }
+
+  /* ---------- Sticky header ---------- */
+  .top {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(11, 18, 32, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .top-inner { padding: 10px 0 9px; }
+  h1 { font-size: 1.02rem; line-height: 1.25; margin: 0 0 2px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 0.75rem; margin: 0 0 8px; }
+  .overall-bar {
+    height: 10px;
+    border-radius: 99px;
+    background: #121d31;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  .overall-bar > div {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #16a34a, #4ade80);
+    border-radius: 99px;
+    transition: width 0.25s ease;
+  }
+  .overall-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 4px 12px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .overall-row strong { color: var(--green-2); font-weight: 650; }
+  .tools { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .tool {
+    appearance: none;
+    background: var(--card-2);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 0.74rem;
+    font-family: inherit;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+  .tool:hover { border-color: #5a7398; }
+  .tool:active { transform: translateY(1px); }
+  .tool.danger:hover { border-color: #b91c1c; color: #fca5a5; }
+
+  main { padding-top: 12px; padding-bottom: 26px; }
+
+  /* ---------- Phase cards ---------- */
+  .phase {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    margin-bottom: 9px;
+    overflow: hidden;
+  }
+  .phase[open] { border-color: #354c70; }
+  .phase.current { border-color: #2d4f8f; }
+  .phase.complete { border-color: var(--green-dim); }
+  .phase > summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 11px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .phase > summary::-webkit-details-marker { display: none; }
+  .phase > summary:hover { background: rgba(255, 255, 255, 0.025); }
+  .phase > summary:focus-visible { outline: 2px solid var(--blue-2); outline-offset: -2px; }
+  .phase-num {
+    flex: 0 0 auto;
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 0.83rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .phase.current .phase-num { background: var(--blue-bg); border-color: #2d4f8f; color: #bfdbfe; }
+  .phase.complete .phase-num { background: var(--green-bg); border-color: var(--green-dim); color: #bbf7d0; }
+  .phase-info { flex: 1 1 auto; min-width: 0; }
+  .phase-name {
+    display: block;
+    font-weight: 650;
+    font-size: 0.93rem;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+  .phase-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px 8px;
+    flex-wrap: wrap;
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 0.71rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.6rem;
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    padding: 1px 6px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge.current { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-dim); }
+  .badge.existing { background: #1a2a3f; color: #a8c3e6; border-color: #2d4666; }
+  .badge.planned { background: transparent; color: var(--muted); border-color: var(--line); }
+  .badge.done { background: var(--green-bg); color: #86efac; border-color: var(--green-dim); }
+  .phase-progress {
+    display: inline-block;
+    width: 64px;
+    height: 6px;
+    border-radius: 99px;
+    background: #111c2f;
+    border: 1px solid var(--line-soft);
+    overflow: hidden;
+  }
+  .phase-progress > i {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #16a34a, #4ade80);
+    transition: width 0.2s ease;
+  }
+  .phase-pct {
+    flex: 0 0 auto;
+    width: 34px;
+    text-align: right;
+    color: var(--muted);
+    font-size: 0.73rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .chev {
+    flex: 0 0 auto;
+    width: 12px;
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1;
+    text-align: center;
+    transition: transform 0.18s ease;
+  }
+  .phase[open] .chev { transform: rotate(90deg); }
+  .phase-body { padding: 0 10px 10px; }
+  .objective {
+    margin: 0 2px 10px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+  .objective strong { color: #cbd5e1; }
+
+  /* ---------- Phase 2 build tracker ---------- */
+  .tracker {
+    background: #0f1a2d;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 9px 10px 10px;
+    margin-bottom: 9px;
+  }
+  .tracker-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 10px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
+    color: #d9e6f8;
+    font-size: 0.78rem;
+    font-weight: 650;
+  }
+  .tracker-title span {
+    color: var(--muted);
+    font-size: 0.69rem;
+    font-weight: 400;
+  }
+  .tracker-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5px 12px;
+  }
+  .tracker-item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+    font-size: 0.78rem;
+    color: #c9d7ea;
+  }
+  .tracker-num {
+    flex: 0 0 auto;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--card-2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.65rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+  }
+  .tracker-name {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tracker-item.confirmed .tracker-num,
+  .tracker-item.delivered .tracker-num { background: var(--green-bg); border-color: var(--green-dim); color: #86efac; }
+  .tracker-item.next .tracker-num { background: var(--amber-bg); border-color: var(--amber-dim); color: var(--amber); }
+  .tracker-item.next .tracker-name { color: #fde68a; font-weight: 600; }
+  .pill {
+    flex: 0 0 auto;
+    padding: 0 6px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+    font-size: 0.61rem;
+    line-height: 1.55;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .pill.confirmed { background: var(--green-bg); color: #86efac; border-color: var(--green-dim); }
+  .pill.delivered { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-dim); }
+  .pill.next { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-dim); }
+  .pill.todo { background: transparent; color: var(--muted); border-color: var(--line); }
+  .pill.skipped { background: transparent; color: var(--muted); border-color: var(--line); text-decoration: line-through; }
+  .tracker-item.skipped .tracker-num { background: transparent; border-color: var(--line); color: var(--muted); }
+  .tracker-item.skipped .tracker-name { color: var(--muted); text-decoration: line-through; }
+
+  /* ---------- Task cards ---------- */
+  .cards { display: flex; flex-direction: column; gap: 8px; }
+  .card {
+    background: #101a2c;
+    border: 1px solid var(--line-soft);
+    border-radius: 11px;
+    padding: 9px 10px 8px;
+  }
+  .card.complete { border-color: var(--green-dim); }
+  .task-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .task-label {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 650;
+    font-size: 0.88rem;
+    line-height: 1.3;
+  }
+  .task-label input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 19px;
+    height: 19px;
+    margin: 0;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .task-title { min-width: 0; overflow-wrap: anywhere; }
+  .task-code {
+    color: var(--blue-2);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    margin-right: 2px;
+  }
+  .task-count {
+    flex: 0 0 auto;
+    color: var(--muted);
+    font-size: 0.69rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .groups {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 7px;
+  }
+  .group-label {
+    margin: 0 0 2px 2px;
+    color: #8095b3;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.075em;
+    text-transform: uppercase;
+  }
+  .check {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    padding: 4px 2px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.845rem;
+    line-height: 1.4;
+  }
+  .check:hover { background: rgba(255, 255, 255, 0.025); }
+  .check input[type="checkbox"] {
+    flex: 0 0 auto;
+    width: 18px;
+    height: 18px;
+    margin: 1px 0 0;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .check .txt { min-width: 0; overflow-wrap: anywhere; }
+  .check input:checked + .txt {
+    color: var(--dim);
+    text-decoration: line-through;
+    text-decoration-color: rgba(146, 164, 190, 0.5);
+  }
+  .tag {
+    display: inline-block;
+    margin-left: 4px;
+    padding: 0 6px;
+    border-radius: 99px;
+    border: 1px solid transparent;
+    font-size: 0.59rem;
+    line-height: 1.55;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    vertical-align: 1px;
+    text-decoration: none;
+  }
+  .tag.delivered { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-dim); }
+  .tag.confirmed { background: var(--green-bg); color: #86efac; border-color: var(--green-dim); }
+  .tag.skipped { background: transparent; color: var(--muted); border-color: var(--line); }
+
+  /* ---------- Completion criteria ---------- */
+  .criteria {
+    background: #0f1a2d;
+    border-style: dashed;
+    border-color: #364a69;
+  }
+  .criteria.complete { border-style: solid; border-color: var(--green-dim); }
+  .criteria .task-code { color: var(--amber); font-size: 0.7rem; letter-spacing: 0.06em; }
+  .deliverable {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed var(--line);
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+  .deliverable strong { color: #cbd5e1; }
+
+  /* ---------- Footer note ---------- */
+  .note {
+    margin-top: 14px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 0.77rem;
+    line-height: 1.5;
+  }
+  .note strong { color: #cbd5e1; }
+  .note code {
+    background: #101a2c;
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    padding: 0 4px;
+    font-size: 0.74rem;
+    color: #b9d3f3;
+  }
+  .foot {
+    text-align: center;
+    color: var(--dim);
+    font-size: 0.7rem;
+    padding: 16px 0 4px;
+  }
+
+  @media (max-width: 620px) {
+    .wrap { padding: 0 9px; }
+    h1 { font-size: 0.97rem; }
+    .sub { font-size: 0.72rem; }
+    .phase > summary { gap: 8px; padding: 10px 9px; }
+    .phase-num { width: 31px; height: 31px; border-radius: 9px; font-size: 0.78rem; }
+    .phase-name { font-size: 0.88rem; }
+    .phase-progress { width: 46px; }
+    .phase-body { padding: 0 7px 8px; }
+    .tracker-list { grid-template-columns: 1fr; }
+    .check { font-size: 0.83rem; }
+    .card { padding: 9px 8px 7px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-inner">
+    <h1>⚽ Football Career — Master Roadmap Checklist</h1>
+    <div class="sub">All 14 phases from the master blueprint. Tick items only after you test them in Godot — progress saves in this browser.</div>
+    <div class="overall-bar"><div id="overallFill"></div></div>
+    <div class="overall-row">
+      <span><strong id="overallText">0 / 0 items</strong></span>
+      <span id="phaseDoneText">0 / 14 phases complete</span>
+    </div>
+    <div class="tools">
+      <button type="button" class="tool" id="expandAll">Expand all phases</button>
+      <button type="button" class="tool" id="collapseAll">Collapse all</button>
+      <button type="button" class="tool danger" id="resetBtn">Reset progress</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="phases"></div>
+
+  <div class="note">
+    <strong>How this checklist works:</strong> every phase, numbered feature list, and completion criterion from the roadmap is a checkbox.
+    <em>Code delivered</em> and <em>confirmed</em> badges show build status; the <em>confirmed</em> items are ticked by default.
+    Each task checkbox ticks or clears its whole list. Progress and which phases are open are saved with <code>localStorage</code> in this browser —
+    if your browser blocks local storage for local files, ticks still work for the session but are not remembered after closing the tab.
+    <strong>Reset progress</strong> returns to defaults. A phase counts as complete only when all its items and criteria are ticked.
+  </div>
+  <div class="foot">Football Career — offline roadmap checklist (Phases 1–14)</div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var STORAGE_KEY = "football-career-roadmap-v2";
+  var OPEN_KEY = "football-career-roadmap-v2-open";
+  var ROADMAP = [
+{"num":1,"title":"Game Foundation","status":"existing","objective":"Establish a complete football environment.","sections":[{"code":"1.1","title":"Project Foundation","groups":[{"label":"","items":["Godot project configuration.","Main scene.","Scene organization.","Initial game configuration.","Rendering settings.","Android orientation.","Input configuration.","Basic resource management."]}]},{"code":"1.2","title":"Football Pitch","groups":[{"label":"","items":["Pitch dimensions.","Pitch boundaries.","Grass appearance.","Pitch markings.","Centre circle.","Centre spot.","Penalty areas.","Goal areas.","Penalty spots.","Corner arcs.","Goalposts.","Nets."]}]},{"code":"1.3","title":"Stadium Environment","groups":[{"label":"","items":["Stadium structure.","Running track.","Spectator areas.","Stadium stands.","Entrance areas.","Stadium decorations.","Lighting foundations.","Background environment."]}]},{"code":"1.4","title":"Player Foundation","groups":[{"label":"","items":["Player character.","Player identification.","Player appearance.","Team identification.","Player positioning.","Collision configuration."]}]},{"code":"1.5","title":"Camera System","groups":[{"label":"","items":["Camera follow.","Camera smoothing.","Dynamic zoom.","Zoom limits.","Camera boundaries.","Camera positioning.","Android camera adaptation."]}]},{"code":"1.6","title":"Android Foundation","groups":[{"label":"","items":["Landscape orientation.","Screen scaling.","Touch input foundations.","Responsive viewport.","Safe interface margins.","Device compatibility testing."]}]}],"criteria":["Stadium loads correctly.","Pitch boundaries and markings work.","Player can exist in the environment.","Camera follows the player.","Camera limits function correctly.","The scene works on the target Android device."],"deliverable":"A stable, playable football environment."},
+{"num":2,"title":"Player Controls & Football Mechanics","status":"current","objective":"Build a complete and responsive football gameplay foundation.","sections":[{"code":"2.1","title":"Player Movement","groups":[{"label":"","items":["Idle.","Walking.","Running.","Sprinting.","Virtual joystick.","Sprint button.","Acceleration.","Deceleration.","Movement smoothing.","Turning.","Body orientation.","Movement direction.","Directional responsiveness.","Movement restrictions.","Player collision."]},{"label":"Movement behavior","items":["Half joystick input: walking.","Full joystick input: normal running.","Full joystick input plus sprint: sprinting.","No joystick input: standing.","Direction changes should feel responsive.","Movement must remain predictable."]}]},{"code":"2.2","title":"Ball Physics","groups":[{"label":"","items":["Ball creation.","Ball positioning.","Ball velocity.","Ball acceleration.","Ball friction.","Ball deceleration.","Ball collision.",{"text":"Ball bounce.","tag":"confirmed","checked":true},"Ball trajectory.",{"text":"Ball settling.","tag":"confirmed","checked":true},"Ball out-of-play detection.","Ball ownership.",{"text":"Loose ball handling.","tag":"confirmed","checked":true}]}]},{"code":"2.3","title":"Ball Control & Dribbling","groups":[{"label":"","items":["Ball following.","Controlled dribbling.","Running with the ball.","Sprinting with the ball.","Close ball control.","First touch.","Receiving passes.",{"text":"Directional first touch.","tag":"confirmed","checked":true},"Ball control quality.","Ball protection.","Ball recovery.",{"text":"Loose ball collection.","tag":"confirmed","checked":true},"First-time actions."]},{"label":"Ball control should depend on","items":["Player attributes.","Movement speed.","Incoming ball speed.","Incoming ball direction.","Pressure from opponents.","Player balance and control."]},{"label":"Delivered & confirmed so far","items":[{"text":"Fair loose-ball requests (the ball decides after all players ask)","tag":"confirmed","checked":true},{"text":"Whole-path receiving for the player, No. 10 and the red opponent","tag":"confirmed","checked":true},{"text":"No. 10 asks for loose balls fairly and touches them into open space","tag":"confirmed","checked":true}]}]},{"code":"2.4","title":"Passing System","groups":[{"label":"","items":["Normal ground pass.","Through pass.","Flick-and-hold through pass.","Directional passing.","Pass charging.","Pass power.",{"text":"Pass accuracy.","tag":"confirmed","checked":true},{"text":"Pass assistance.","tag":"confirmed","checked":true},"Ground passes.",{"text":"Lofted passes.","tag":"confirmed","checked":true},"One-touch passes.","Passing under pressure.","Pass interception.","Pass trajectory.","Passing decisions."]},{"label":"Delivered & confirmed so far","items":[{"text":"No. 10 reaction wait: 0.8 s → 0.3 s","tag":"confirmed","checked":true},{"text":"Lead pass: No. 10 aims at the player's predicted future position","tag":"confirmed","checked":true},{"text":"AI pass power adapts to the distance to No. 8","tag":"confirmed","checked":true}]}]},{"code":"2.5","title":"Shooting System","groups":[{"label":"","items":["Shoot button.","Shooting power gauge.","Shot charging.","Shot release.","Shot direction.",{"text":"Shot accuracy.","tag":"confirmed","checked":true},"Shot trajectory.","Different shooting strengths.","Long-range shots.",{"text":"Close-range finishing.","tag":"confirmed","checked":true},"First-time shooting.","Shooting under pressure.","Finishing attributes.","Shot blocking.","Shot detection."]}]},{"code":"2.6","title":"Defensive Mechanics","groups":[{"label":"","items":["Defensive movement.",{"text":"Standing tackle.","tag":"confirmed","checked":true},{"text":"Sliding tackle.","tag":"skipped"},{"text":"Interception.","tag":"delivered"},"Shoulder challenge.","Ball recovery.","Ball shielding.","Defensive positioning.","Defensive orientation.","Tackle timing.","Tackle success calculations.","Defensive pressure."]}]},{"code":"2.7","title":"Physical Mechanics","groups":[{"label":"","items":["Stamina.","Sprint fatigue.","Recovery.","Acceleration.","Deceleration.","Physical contact.","Player balance.","Strength.","Fouls.","Physical challenges."]}]},{"code":"2.8","title":"Football Rules Foundations","groups":[{"label":"","items":["Touchline detection.","Goal-line detection.","Ball out of play.","Basic foul detection.","Basic offside detection.","Free-kick positioning foundations.","Corner and throw-in detection."]}]},{"code":"2.9","title":"Match Feedback","groups":[{"label":"","items":["Action feedback.","Pass feedback.","Shot feedback.","Tackle feedback.","Stamina feedback.","Ball possession feedback.","Button response feedback."]}]}],"criteria":["Every fundamental football action must work independently and together.","Passing, receiving, dribbling, shooting and defending must produce predictable results.","No major physics, collision or input problems should remain."],"deliverable":"A responsive football gameplay engine."},
+{"num":3,"title":"Teammate & Opponent AI","status":"","objective":"Transform the environment into a functioning football simulation.","sections":[{"code":"3.1","title":"AI Architecture","groups":[{"label":"","items":["Current role.","Tactical position.","Current objective.","Current action.","Movement target.","Ball awareness.","Teammate awareness.","Opponent awareness.","Decision-making logic."]}]},{"code":"3.2","title":"Teammate AI","groups":[{"label":"Attacking behavior","items":["Support the ball carrier.","Find open spaces.","Create passing lanes.","Make forward runs.","Move into dangerous areas.","Offer short passing options.","Make through-ball runs.","Create width.","Maintain attacking structure."]},{"label":"Defensive behavior","items":["Return to formation.","Track opposing players.","Mark opponents.","Cover dangerous spaces.","Press opponents.","Support defensive teammates.","Recover possession.","Protect defensive areas."]}]},{"code":"3.3","title":"Opponent AI","groups":[{"label":"Attacking behavior","items":["Move into space.","Pass intelligently.","Make attacking runs.","Shoot when appropriate.","Support ball carriers.","Counterattack.","Exploit defensive gaps."]},{"label":"Defensive behavior","items":["Pressure the ball carrier.","Intercept passes.","Mark players.","Block shooting lanes.","Tackle appropriately.","Maintain formation.","Recover defensive positions."]}]},{"code":"3.4","title":"Goalkeeper AI","groups":[{"label":"","items":["Goal positioning.","Ball tracking.","Shot prediction.","Goal-line movement.","Catching.","Parrying.","Diving.","Saving.","Collecting loose balls.","Distributing the ball.","Goal kicks."]}]},{"code":"3.5","title":"Formations","groups":[{"label":"Formations","items":["4-3-3.","4-4-2.","4-2-3-1.","3-5-2.","4-1-4-1."]},{"label":"Each formation should define","items":["Player positions.","Tactical responsibilities.","Attacking shape.","Defensive shape.","Movement behavior."]}]},{"code":"3.6","title":"Team Intelligence","groups":[{"label":"","items":["Possession-based play.","Counterattacking.","High pressing.","Low defensive blocks.","Wide attacking.","Central attacking.","Defensive compactness.","Tactical transitions.","Formation adjustments.","Difficulty levels."]}]},{"code":"3.7","title":"AI Performance","groups":[{"label":"","items":["Avoid unnecessary calculations.","Use appropriate update frequencies.","Reuse calculations where possible.","Avoid expensive decision-making every frame.","Prioritize nearby and relevant players.","Maintain stable performance with 22 footballers."]}]}],"criteria":["Both teams must be able to attack, defend, pass, move and maintain formations independently.","The game must remain functional even when the controlled footballer is away from the ball."],"deliverable":"A functioning AI football simulation."},
+{"num":4,"title":"Complete Match Engine","status":"","objective":"Build a complete match from kick-off to full-time.","sections":[{"code":"4.1","title":"Match State Machine","groups":[{"label":"","items":["Pre-match.","Kick-off.","First half.","Goal scored.","Goal celebration.","Restart.","Half-time.","Second half.","Full-time.","Paused.","Match finished."]}]},{"code":"4.2","title":"Match Clock","groups":[{"label":"","items":["Match timer.","First-half timer.","Second-half timer.","Stoppage time.","Half-time duration.","Full-time detection.","Clock control."]}]},{"code":"4.3","title":"Match Interface Foundations","groups":[{"label":"","items":["Scoreboard.","Match timer.","Team indicators.","Controlled player indicator.","Stamina bar.","Match notifications.","Pause interface.","Match statistics access."]}]},{"code":"4.4","title":"Goals","groups":[{"label":"","items":["Goal detection.","Goal validation.","Score updates.","Goal notifications.","Celebrations.","Restart positioning.","Kick-off after goals."]}]},{"code":"4.5","title":"Football Rules","groups":[{"label":"","items":["Kick-off.","Goal kicks.","Corner kicks.","Throw-ins.","Free kicks.","Penalties.","Offside.","Fouls.","Yellow cards.","Red cards.","Advantage.","Handball, if implemented.","Match restarts."]}]},{"code":"4.6","title":"Referee System","groups":[{"label":"","items":["Foul detection.","Offside decisions.","Card decisions.","Free-kick decisions.","Penalty decisions.","Advantage decisions.","Match stoppages."]}]},{"code":"4.7","title":"Substitutions","groups":[{"label":"","items":["Substitution selection.","Player replacement.","Tactical position preservation.","Substitution limits.","Substitution notifications."]}]},{"code":"4.8","title":"Match Statistics","groups":[{"label":"","items":["Possession.","Passes.","Accurate passes.","Pass accuracy.","Shots.","Shots on target.","Goals.","Assists.","Tackles.","Interceptions.","Fouls.","Saves.","Corners.","Player performance."]}]},{"code":"4.9","title":"Match Results","groups":[{"label":"","items":["Final score.","Match statistics.","Player performance.","Player rating.","Match result.","Winning team.","Losing team.","Draw detection."]}]}],"criteria":["A complete football match can be played from kick-off to full-time, including match rules, restarts, goals, statistics and results."],"deliverable":"A complete playable football match."},
+{"num":5,"title":"Player Identity & Career Foundation","status":"","objective":"Introduce the player's permanent identity and career progression.","sections":[{"code":"5.1","title":"Player Creation","groups":[{"label":"","items":["Player name.","Nationality.","Date of birth.","Height.","Weight.","Preferred foot.","Position.","Jersey number.","Appearance.","Skin and hair customization.","Player portrait."]}]},{"code":"5.2","title":"Football Positions","groups":[{"label":"Attackers","items":["ST.","CF.","LW.","RW."]},{"label":"Midfielders","items":["CAM.","CM.","CDM.","LM.","RM."]},{"label":"Defenders","items":["LB.","RB.","CB."]},{"label":"Goalkeeper","items":["GK."]}]},{"code":"5.3","title":"Attribute System","groups":[{"label":"Pace","items":["Acceleration.","Sprint speed."]},{"label":"Shooting","items":["Finishing.","Shot power.","Long shots.","Positioning."]},{"label":"Passing","items":["Short passing.","Long passing.","Vision.","Crossing."]},{"label":"Dribbling","items":["Ball control.","Agility.","Balance.","Dribbling."]},{"label":"Defending","items":["Tackling.","Marking.","Interceptions.","Defensive awareness."]},{"label":"Physical","items":["Strength.","Stamina.","Jumping.","Physicality."]},{"label":"Mental","items":["Reactions.","Composure.","Positioning.","Decision-making."]}]},{"code":"5.4","title":"Overall Rating","groups":[{"label":"","items":["Position-dependent rating.","Attribute weighting.","Rating calculations.","Overall rating changes.","Position-specific ratings."]}]},{"code":"5.5","title":"Player Progression","groups":[{"label":"","items":["Match experience.","Training experience.","Attribute improvements.","Skill development.","Potential.","Age progression.","Development curves.","Position-specific development.","Skill specialization.","Attribute limits."]}]},{"code":"5.6","title":"Career Statistics","groups":[{"label":"","items":["Appearances.","Starts.","Substitute appearances.","Goals.","Assists.","Clean sheets.","Pass accuracy.","Shots.","Shots on target.","Tackles.","Interceptions.","Match ratings.","Trophies.","Awards."]},{"label":"Separate statistics by","items":["Career.","Season.","Club.","Competition."]}]},{"code":"5.7","title":"Player Performance Rating","groups":[{"label":"","items":["Goals.","Assists.","Passing.","Defensive contributions.","Chances created.","Possession losses.","Tackles.","Position-specific responsibilities."]}]}],"criteria":["A player must have a persistent identity, attributes, overall rating, progression and career statistics."],"deliverable":"A functional footballer career data system."},
+{"num":6,"title":"Club, Squad & Football World","status":"","objective":"Create the football world in which the player competes.","sections":[{"code":"6.1","title":"Club Database","groups":[{"label":"","items":["Club ID.","Club name.","Logo.","Country.","League.","Reputation.","Financial status.","Stadium.","Club colors.","Home kit.","Away kit.","Squad.","Manager.","Tactical identity."]}]},{"code":"6.2","title":"Footballer Database","groups":[{"label":"","items":["Unique IDs.","Names.","Ages.","Positions.","Attributes.","Overall ratings.","Potential.","Nationalities.","Club affiliations.","Contracts.","Squad roles."]}]},{"code":"6.3","title":"Squad Management","groups":[{"label":"","items":["Starting XI.","Substitute players.","Reserve players.","Squad depth.","Position suitability.","Player selection.","Formation selection.","Squad rotation."]}]},{"code":"6.4","title":"Club Management AI","groups":[{"label":"","items":["Team selection.","Tactical decisions.","Squad management.","Transfer interests.","Player recruitment.","Contract renewals.","Financial decisions."]}]},{"code":"6.5","title":"League System","groups":[{"label":"","items":["League database.","League participants.","Fixtures.","Home and away matches.","League standings.","Points.","Goal difference.","Goals scored.","Goals conceded.","Wins.","Draws.","Losses.","Promotion.","Relegation.","League champions."]}]},{"code":"6.6","title":"Competition System","groups":[{"label":"","items":["Domestic leagues.","Domestic cups.","International club competitions.","Group stages.","Knockout rounds.","Semi-finals.","Finals.","Competition schedules.","Competition statistics.","Trophy records."]}]},{"code":"6.7","title":"Football World Simulation","groups":[{"label":"","items":["Results.","League standings.","Club performance.","Player statistics.","Competition progression.","Squad availability."]}]}],"criteria":["The football world must operate independently and consistently, with functioning clubs, squads, fixtures, leagues and competitions."],"deliverable":"A functioning football world."},
+{"num":7,"title":"Transfers & Contract System","status":"","objective":"Allow the player to build a career across different clubs.","sections":[{"code":"7.1","title":"Transfer Interest","groups":[{"label":"","items":["Club interest.","Player reputation.","Performance evaluation.","Position requirements.","Club suitability.","Transfer eligibility."]}]},{"code":"7.2","title":"Transfer Offers","groups":[{"label":"","items":["Transfer invitations.","Transfer offers.","Club negotiations.","Offer evaluation.","Offer acceptance.","Offer rejection.","Transfer deadlines."]}]},{"code":"7.3","title":"Contracts","groups":[{"label":"","items":["Salary.","Contract duration.","Contract renewal.","Contract expiry.","Signing bonuses.","Performance bonuses.","Release clauses.","Contract termination."]}]},{"code":"7.4","title":"Loan Deals","groups":[{"label":"","items":["Loan offers.","Loan duration.","Loan club.","Playing-time expectations.","Loan completion.","Return to parent club."]}]},{"code":"7.5","title":"Transfer Windows","groups":[{"label":"","items":["Summer transfer window.","Winter transfer window.","Transfer deadlines.","Registration rules.","Transfer eligibility."]}]},{"code":"7.6","title":"Career Decisions","groups":[{"label":"","items":["Playing opportunities.","Club reputation.","Competition level.","Salary.","Contract duration.","Manager expectations.","Club objectives.","Career development."]}]}],"criteria":["The player can receive offers, negotiate contracts, transfer clubs and maintain an accurate career history."],"deliverable":"A functional transfer and contract system."},
+{"num":8,"title":"Career Management & Immersion","status":"","objective":"Make the career feel like a professional footballer's life.","sections":[{"code":"8.1","title":"Career Dashboard","groups":[{"label":"","items":["Player information.","Current club.","Overall rating.","Position.","Season statistics.","Upcoming fixtures.","Recent performances.","Current objectives.","Career notifications."]}]},{"code":"8.2","title":"Manager Relationship","groups":[{"label":"","items":["Manager trust.","Manager expectations.","Starting XI selection.","Substitute selection.","Playing-time evaluation.","Performance feedback.","Tactical instructions."]}]},{"code":"8.3","title":"Training System","groups":[{"label":"","items":["Training sessions.","Training schedules.","Attribute development.","Position-specific training.","Skill specialization.","Training performance.","Fatigue management.","Recovery."]}]},{"code":"8.4","title":"Player Objectives","groups":[{"label":"","items":["Score goals.","Create assists.","Complete passes.","Win tackles.","Maintain match ratings.","Help the team win.","Achieve season targets."]}]},{"code":"8.5","title":"Player Morale","groups":[{"label":"","items":["Playing time.","Match performances.","Manager relationship.","Contract satisfaction.","Team results.","Transfer interest."]}]},{"code":"8.6","title":"Career Events","groups":[{"label":"","items":["Media interviews.","Player awards.","Club announcements.","Manager conversations.","Contract discussions.","Injury reports.","Transfer news.","Career milestones."]}]},{"code":"8.7","title":"Matchday Experience","groups":[{"label":"Pre-match","items":["Team announcement.","Starting lineup.","Match objectives.","Opponent information.","Stadium introduction."]},{"label":"During the match","items":["Substitution notifications.","Tactical instructions.","Match events.","Performance objectives."]},{"label":"Half-time","items":["Match statistics.","Manager feedback.","Performance evaluation."]},{"label":"Post-match","items":["Match rating.","Performance summary.","Manager feedback.","Statistics.","Experience earned.","Career progression."]}]},{"code":"8.8","title":"Injuries & Recovery","groups":[{"label":"","items":["Injury probability.","Injury severity.","Recovery duration.","Training restrictions.","Match availability.","Recovery management."]}]},{"code":"8.9","title":"Retirement","groups":[{"label":"","items":["Retirement decisions.","Career completion.","Final career statistics.","Trophies and achievements.","Career history.","Final player profile."]}]}],"criteria":["The player must experience meaningful career decisions, manager interactions, objectives, progression and long-term consequences."],"deliverable":"A complete professional career experience."},
+{"num":9,"title":"Graphics, Animation, Audio & Presentation","status":"","objective":"Improve the visual and audio quality without compromising gameplay or Android performance.","sections":[{"code":"9.1","title":"Player Animations","groups":[{"label":"","items":["Idle.","Walking.","Running.","Sprinting.","Turning.","Dribbling.","Passing.","Shooting.","Tackling.","Sliding.","Jumping.","Celebrating.","Goalkeeper movement.","Goalkeeper saves."]}]},{"code":"9.2","title":"Animation Integration","groups":[{"label":"","items":["Animation state management.","Directional animation.","Movement synchronization.","Action transitions.","Animation blending where appropriate.","Ball interaction synchronization.","Animation priority."]}]},{"code":"9.3","title":"Stadium Presentation","groups":[{"label":"","items":["Spectator areas.","Crowd animations.","Stadium atmosphere.","Floodlights.","Day and night matches.","Weather effects.","Pitch details.","Stadium decorations.","Crowd reactions."]}]},{"code":"9.4","title":"Audio","groups":[{"label":"","items":["Ball kicking.","Ball bouncing.","Footsteps.","Referee whistle.","Crowd ambience.","Goal celebrations.","Menu sounds.","Match atmosphere.","Commentary, if practical."]}]},{"code":"9.5","title":"Visual Effects","groups":[{"label":"","items":["Ball shadows.","Player shadows.","Shot effects.","Goal effects.","Screen transitions.","Match notifications.","Weather effects.","Visual action feedback."]}]}],"criteria":["The game should have coherent visual presentation, smooth animations and appropriate sound effects while maintaining performance."],"deliverable":"A polished football presentation system."},
+{"num":10,"title":"User Interface & Menu System","status":"","objective":"Connect every game system through a complete Android-friendly interface.","sections":[{"code":"10.1","title":"Main Menu","groups":[{"label":"","items":["New Career.","Continue Career.","Load Career.","Settings.","Credits.","Exit."]}]},{"code":"10.2","title":"Career Interface","groups":[{"label":"","items":["Home.","My Player.","Squad.","Club.","Competitions.","Fixtures.","Statistics.","Training.","Transfers.","Achievements.","Career History.","Player Development."]}]},{"code":"10.3","title":"Player Profile","groups":[{"label":"","items":["Player portrait.","Name.","Age.","Nationality.","Position.","Overall rating.","Attributes.","Preferred foot.","Club.","Career statistics."]}]},{"code":"10.4","title":"Club Interface","groups":[{"label":"","items":["Club information.","Club squad.","Starting XI.","Substitutes.","Formation.","League position.","Club statistics.","Competition progress."]}]},{"code":"10.5","title":"Match Interface","groups":[{"label":"","items":["Virtual joystick.","Sprint button.","Shoot button.","Pass button.","Through-pass button.","Tackle button.","Player indicator.","Stamina bar.","Scoreboard.","Match timer.","Mini-map.","Match notifications.","Pause menu.","Match statistics."]}]},{"code":"10.6","title":"Android Interface Standards","groups":[{"label":"","items":["Touch-friendly controls.","Responsive layouts.","Consistent scaling.","Appropriate safe areas.","Readable text.","Comfortable button spacing.","Landscape optimization.","Consistent navigation.","Clear visual feedback.","Smooth menu transitions."]}]}],"criteria":["Every important game system must be accessible through a coherent and functional interface."],"deliverable":"A complete game interface."},
+{"num":11,"title":"Save System & Data Persistence","status":"","objective":"Make career progression permanent and reliable.","sections":[{"code":"11.1","title":"Save Data","groups":[{"label":"","items":["Player identity.","Player attributes.","Player progression.","Player statistics.","Current club.","Contract information.","Club information.","Squad information.","League standings.","Competition progress.","Fixture results.","Career history.","Achievements.","Settings."]}]},{"code":"11.2","title":"Save Management","groups":[{"label":"","items":["New career creation.","Manual saving.","Automatic saving.","Multiple save slots.","Load career.","Delete career.","Save confirmation.","Save timestamps."]}]},{"code":"11.3","title":"Data Integrity","groups":[{"label":"","items":["Data validation.","Missing data handling.","Invalid save detection.","Backup protection.","Save versioning.","Data migration.","Recovery mechanisms."]}]},{"code":"11.4","title":"Reliability","groups":[{"label":"","items":["Save at appropriate career milestones.","Protect important match results.","Avoid saving incomplete transactions.","Avoid duplicate match results.","Prevent accidental career resets."]}]}],"criteria":["A career must be saved, closed, reopened and continued without losing or corrupting its progression."],"deliverable":"A reliable career persistence system."},
+{"num":12,"title":"Game Settings & Accessibility","status":"","objective":"Give players control over their gameplay experience.","sections":[{"code":"12.1","title":"Settings","groups":[{"label":"","items":["Sound volume.","Music volume.","Crowd volume.","Graphics quality.","Camera zoom.","Camera sensitivity.","Control sensitivity.","Button layout.","Button size.","Vibration.","Language.","Match duration.","Difficulty.","Display settings."]}]},{"code":"12.2","title":"Gameplay Accessibility","groups":[{"label":"","items":["Adjustable controls.","Clear button feedback.","Readable interface.","Suitable touch targets.","Multiple control layouts where practical.","Adjustable difficulty."]}]}],"criteria":["Settings must work, remain saved and be accessible without disrupting gameplay."],"deliverable":"A configurable Android game."},
+{"num":13,"title":"Optimization, Testing & Quality Assurance","status":"","objective":"Prepare the complete game for stable performance and release.","sections":[{"code":"13.1","title":"Gameplay Testing","groups":[{"label":"","items":["Movement.","Dribbling.","Passing.","Shooting.","First touch.","Ball physics.","Defensive mechanics.","Player collisions.","AI decisions.","Goalkeeper behavior.","Match rules.","Referee decisions.","Match statistics.","Player ratings."]}]},{"code":"13.2","title":"Career Testing","groups":[{"label":"","items":["Player creation.","Attribute development.","Training.","Manager trust.","Match objectives.","Player statistics.","Transfers.","Contracts.","Club changes.","League progression.","Competition progression.","Retirement."]}]},{"code":"13.3","title":"Save Testing","groups":[{"label":"","items":["Save creation.","Save loading.","Multiple slots.","Interrupted saves.","Invalid data.","Version compatibility.","Career continuation.","Long-term progression."]}]},{"code":"13.4","title":"Android Performance","groups":[{"label":"","items":["Stable frame rate.","Memory usage.","CPU usage.","Battery consumption.","Touch responsiveness.","Loading time.","Rendering performance.","Collision performance.","AI update performance.","Resource management."]}]},{"code":"13.5","title":"Performance Targets","groups":[{"label":"","items":["Aim for stable 60 FPS on supported devices.","Provide a reduced graphics/performance mode for weaker devices.","Avoid unnecessary per-frame calculations.","Keep memory consumption predictable.","Minimize loading interruptions.","Test long gameplay sessions.","Ensure touch input remains responsive under load."]}]},{"code":"13.6","title":"Complete Career Testing","groups":[{"label":"","items":["League progression.","Transfer windows.","Club changes.","Player development.","Age progression.","Competition results.","Statistics.","Contracts.","Save/load continuity."]}]}],"criteria":["No critical gameplay, career, save or performance bugs should remain."],"deliverable":"A stable, optimized release candidate."},
+{"num":14,"title":"Final Release","status":"","objective":"Package and deliver the complete Android football career game.","sections":[{"code":"14.1","title":"Release Preparation","groups":[{"label":"","items":["Final project configuration.","Application name.","Application icon.","Package identifier.","Version number.","Android export settings.","Release signing.","APK generation.","Installation testing."]}]},{"code":"14.2","title":"Final Verification","groups":[{"label":"","items":["Install APK.","Launch game.","Create career.","Play complete match.","Save career.","Close application.","Reopen career.","Verify progression.","Test different screen resolutions.","Verify performance."]}]},{"code":"14.3","title":"Final Deliverables","groups":[{"label":"","items":["Complete Android football career game.","Installable APK.","Main menu.","Career system.","Player development.","Real-time 11-v-11 gameplay.","Teammate and opponent AI.","Club and league systems.","Transfer system.","Competition system.","Career statistics.","Persistent saves.","Animations.","Sound.","Settings.","Optimized Android performance."]}]}],"criteria":["The game must install, launch, function, save and continue a complete career reliably."],"deliverable":"Football Career — Complete Android Release."}
+];
+  var PHASE2_TRACKER = [{"n":1,"name":"First touch & receiving","status":"confirmed","label":"Confirmed"},{"n":2,"name":"Directional ball control","status":"confirmed","label":"Confirmed"},{"n":3,"name":"Settling & loose balls","status":"confirmed","label":"Confirmed"},{"n":4,"name":"Pass accuracy & assistance","status":"confirmed","label":"Confirmed"},{"n":5,"name":"Lofted passing","status":"confirmed","label":"Confirmed"},{"n":6,"name":"Shot accuracy & finishing","status":"confirmed","label":"Confirmed"},{"n":7,"name":"Standing tackle","status":"confirmed","label":"Confirmed"},{"n":8,"name":"Sliding tackle","status":"skipped","label":"Skipped"},{"n":9,"name":"Interceptions","status":"delivered","label":"Delivered"},{"n":10,"name":"Stamina system","status":"next","label":"Next"},{"n":11,"name":"Fouls & physical challenges","status":"todo","label":"Not started"},{"n":12,"name":"Complete football mechanics testing","status":"todo","label":"Not started"}];
+
+  var phasesRoot = document.getElementById("phases");
+
+  function readStore(key, fallback) {
+    try {
+      var raw = localStorage.getItem(key);
+      if (!raw) {
+        return fallback;
+      }
+      var value = JSON.parse(raw);
+      return (value === null || value === undefined) ? fallback : value;
+    } catch (err) {
+      return fallback;
+    }
+  }
+
+  var saved = readStore(STORAGE_KEY, {});
+  if (typeof saved !== "object" || Array.isArray(saved) || saved === null) {
+    saved = {};
+  }
+
+  var storedOpen = readStore(OPEN_KEY, null);
+  var openPhases = Array.isArray(storedOpen) ? storedOpen.slice() : [2];
+
+  function persistSaved() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+    } catch (err) {
+      /* storage unavailable — keep working for this session */
+    }
+  }
+
+  function persistOpen() {
+    try {
+      localStorage.setItem(OPEN_KEY, JSON.stringify(openPhases));
+    } catch (err) {
+      /* storage unavailable — keep working for this session */
+    }
+  }
+
+  function el(tag, className, text) {
+    var node = document.createElement(tag);
+    if (className) {
+      node.className = className;
+    }
+    if (text !== undefined && text !== null) {
+      node.textContent = text;
+    }
+    return node;
+  }
+
+  function clean(text) {
+    return String(text).replace(/\.$/, "");
+  }
+
+  function normalizeItem(raw) {
+    if (typeof raw === "string") {
+      return { text: raw, tag: "", checked: false };
+    }
+    return { text: raw.text, tag: raw.tag || "", checked: !!raw.checked };
+  }
+
+  function tagLabel(tag) {
+    if (tag === "delivered") {
+      return "code delivered";
+    }
+    if (tag === "confirmed") {
+      return "confirmed";
+    }
+    if (tag === "skipped") {
+      return "skipped";
+    }
+    return tag;
+  }
+
+  function makeCheck(id, rawItem) {
+    var item = normalizeItem(rawItem);
+    var label = el("label", "check");
+    var box = document.createElement("input");
+    box.type = "checkbox";
+    box.dataset.id = id;
+    box.checked = Object.prototype.hasOwnProperty.call(saved, id) ? !!saved[id] : item.checked;
+
+    var txt = el("span", "txt", clean(item.text));
+    if (item.tag) {
+      txt.appendChild(document.createTextNode(" "));
+      txt.appendChild(el("span", "tag " + item.tag, tagLabel(item.tag)));
+    }
+
+    box.addEventListener("change", function () {
+      saved[id] = box.checked;
+      persistSaved();
+      refresh();
+    });
+
+    label.appendChild(box);
+    label.appendChild(txt);
+    return label;
+  }
+
+  function setAll(boxes, value) {
+    boxes.forEach(function (box) {
+      box.checked = value;
+      saved[box.dataset.id] = value;
+    });
+    if (boxes.length) {
+      persistSaved();
+    }
+    refresh();
+  }
+
+  function buildTracker() {
+    var box = el("div", "tracker");
+    var title = el("div", "tracker-title");
+    title.appendChild(el("span", "", "Phase 2 — active build order (roadmap priorities 1–12)"));
+    title.appendChild(el("span", "", "Status at last delivery"));
+    box.appendChild(title);
+
+    var list = el("ol", "tracker-list");
+    PHASE2_TRACKER.forEach(function (entry) {
+      var li = el("li", "tracker-item " + entry.status);
+      li.appendChild(el("span", "tracker-num", String(entry.n)));
+      var name = el("span", "tracker-name", entry.name);
+      name.title = entry.name;
+      li.appendChild(name);
+      li.appendChild(el("span", "pill " + entry.status, entry.label));
+      list.appendChild(li);
+    });
+    box.appendChild(list);
+    return box;
+  }
+
+  function buildPhase(phase) {
+    var details = document.createElement("details");
+    details.className = "phase" + (phase.status ? " " + phase.status : "");
+    details.dataset.phase = String(phase.num);
+
+    var summary = document.createElement("summary");
+    summary.appendChild(el("span", "phase-num", phase.num < 10 ? "0" + phase.num : String(phase.num)));
+
+    var info = el("div", "phase-info");
+    info.appendChild(el("span", "phase-name", "Phase " + phase.num + " — " + phase.title));
+
+    var meta = el("div", "phase-meta");
+    meta.appendChild(el("span", "badge phase-status", ""));
+    var progress = el("span", "phase-progress");
+    progress.appendChild(document.createElement("i"));
+    meta.appendChild(progress);
+    meta.appendChild(el("span", "phase-count", "0 / 0"));
+    info.appendChild(meta);
+
+    summary.appendChild(info);
+    summary.appendChild(el("span", "phase-pct", "0%"));
+    summary.appendChild(el("span", "chev", "›"));
+    details.appendChild(summary);
+
+    var body = el("div", "phase-body");
+    var objective = el("p", "objective");
+    objective.appendChild(el("strong", "", "Objective: "));
+    objective.appendChild(document.createTextNode(phase.objective));
+    body.appendChild(objective);
+
+    if (phase.num === 2) {
+      body.appendChild(buildTracker());
+    }
+
+    var cards = el("div", "cards");
+
+    phase.sections.forEach(function (section) {
+      var card = el("section", "card");
+      card.dataset.section = section.code;
+
+      var head = el("div", "task-head");
+      var label = el("label", "task-label");
+      var headCheck = document.createElement("input");
+      headCheck.type = "checkbox";
+      headCheck.className = "task-check";
+      label.appendChild(headCheck);
+
+      var title = el("span", "task-title");
+      title.appendChild(el("span", "task-code", section.code));
+      title.appendChild(el("span", "", " " + section.title));
+      label.appendChild(title);
+      head.appendChild(label);
+      head.appendChild(el("span", "task-count", "0/0"));
+      card.appendChild(head);
+
+      var groups = el("div", "groups");
+      section.groups.forEach(function (group, groupIndex) {
+        var groupEl = el("div", "group");
+        if (group.label) {
+          groupEl.appendChild(el("div", "group-label", group.label));
+        }
+        group.items.forEach(function (rawItem, itemIndex) {
+          var id = "p" + phase.num + "-" + section.code + "-" + groupIndex + "-" + itemIndex;
+          groupEl.appendChild(makeCheck(id, rawItem));
+        });
+        groups.appendChild(groupEl);
+      });
+      card.appendChild(groups);
+
+      headCheck.addEventListener("change", function () {
+        var boxes = Array.prototype.slice.call(card.querySelectorAll("input[data-id]"));
+        setAll(boxes, headCheck.checked);
+      });
+
+      cards.appendChild(card);
+    });
+
+    /* Completion criteria + deliverable */
+    var criteria = el("section", "card criteria");
+    var cHead = el("div", "task-head");
+    var cLabel = el("label", "task-label");
+    var cCheck = document.createElement("input");
+    cCheck.type = "checkbox";
+    cCheck.className = "task-check criteria-check";
+    cLabel.appendChild(cCheck);
+
+    var cTitle = el("span", "task-title");
+    cTitle.appendChild(el("span", "task-code", "DONE WHEN"));
+    cLabel.appendChild(cTitle);
+    cHead.appendChild(cLabel);
+    cHead.appendChild(el("span", "task-count criteria-count", "0/0"));
+    criteria.appendChild(cHead);
+
+    var cGroups = el("div", "groups");
+    var cGroup = el("div", "group");
+    phase.criteria.forEach(function (rawItem, index) {
+      cGroup.appendChild(makeCheck("p" + phase.num + "-criteria-" + index, rawItem));
+    });
+    cGroups.appendChild(cGroup);
+    criteria.appendChild(cGroups);
+
+    var deliverable = el("div", "deliverable");
+    deliverable.appendChild(el("strong", "", "Deliverable: "));
+    deliverable.appendChild(document.createTextNode(phase.deliverable));
+    criteria.appendChild(deliverable);
+
+    cCheck.addEventListener("change", function () {
+      var boxes = Array.prototype.slice.call(criteria.querySelectorAll("input[data-id]"));
+      setAll(boxes, cCheck.checked);
+    });
+
+    cards.appendChild(criteria);
+    body.appendChild(cards);
+    details.appendChild(body);
+
+    details.open = openPhases.indexOf(phase.num) !== -1;
+    details.addEventListener("toggle", function () {
+      openPhases = Array.prototype.slice.call(
+        phasesRoot.querySelectorAll("details.phase[open]")
+      ).map(function (node) {
+        return Number(node.dataset.phase);
+      });
+      persistOpen();
+    });
+
+    return details;
+  }
+
+  function refresh() {
+    var total = 0;
+    var doneTotal = 0;
+    var phasesDone = 0;
+
+    ROADMAP.forEach(function (phase) {
+      var phaseEl = phasesRoot.querySelector('details.phase[data-phase="' + phase.num + '"]');
+      if (!phaseEl) {
+        return;
+      }
+
+      var phaseTotal = 0;
+      var phaseDone = 0;
+
+      Array.prototype.slice.call(phaseEl.querySelectorAll("section.card[data-section]")).forEach(function (card) {
+        var boxes = Array.prototype.slice.call(card.querySelectorAll("input[data-id]"));
+        var done = 0;
+        boxes.forEach(function (box) {
+          if (box.checked) {
+            done += 1;
+          }
+        });
+        phaseTotal += boxes.length;
+        phaseDone += done;
+
+        var head = card.querySelector(".task-check");
+        head.checked = boxes.length > 0 && done === boxes.length;
+        head.indeterminate = done > 0 && done < boxes.length;
+        card.classList.toggle("complete", boxes.length > 0 && done === boxes.length);
+        card.querySelector(".task-count").textContent = done + "/" + boxes.length;
+      });
+
+      var criteria = phaseEl.querySelector("section.criteria");
+      if (criteria) {
+        var cBoxes = Array.prototype.slice.call(criteria.querySelectorAll("input[data-id]"));
+        var cDone = 0;
+        cBoxes.forEach(function (box) {
+          if (box.checked) {
+            cDone += 1;
+          }
+        });
+        phaseTotal += cBoxes.length;
+        phaseDone += cDone;
+
+        var cHead = criteria.querySelector(".criteria-check");
+        cHead.checked = cBoxes.length > 0 && cDone === cBoxes.length;
+        cHead.indeterminate = cDone > 0 && cDone < cBoxes.length;
+        criteria.classList.toggle("complete", cBoxes.length > 0 && cDone === cBoxes.length);
+        criteria.querySelector(".criteria-count").textContent = cDone + "/" + cBoxes.length;
+      }
+
+      var complete = phaseTotal > 0 && phaseDone === phaseTotal;
+      var pct = phaseTotal > 0 ? Math.round((phaseDone / phaseTotal) * 100) : 0;
+      phaseEl.classList.toggle("complete", complete);
+      phaseEl.querySelector(".phase-progress > i").style.width = pct + "%";
+      phaseEl.querySelector(".phase-pct").textContent = pct + "%";
+      phaseEl.querySelector(".phase-count").textContent = phaseDone + " / " + phaseTotal;
+
+      var badge = phaseEl.querySelector(".phase-status");
+      if (complete) {
+        badge.textContent = "COMPLETE";
+        badge.className = "badge phase-status done";
+      } else if (phase.status === "current") {
+        badge.textContent = "CURRENT";
+        badge.className = "badge phase-status current";
+      } else if (phase.status === "existing") {
+        badge.textContent = "EXISTING";
+        badge.className = "badge phase-status existing";
+      } else {
+        badge.textContent = "PLANNED";
+        badge.className = "badge phase-status planned";
+      }
+
+      if (complete) {
+        phasesDone += 1;
+      }
+      total += phaseTotal;
+      doneTotal += phaseDone;
+    });
+
+    var pctAll = total > 0 ? Math.round((doneTotal / total) * 100) : 0;
+    document.getElementById("overallFill").style.width = pctAll + "%";
+    document.getElementById("overallText").textContent = doneTotal + " / " + total + " items (" + pctAll + "%)";
+    document.getElementById("phaseDoneText").textContent = phasesDone + " / " + ROADMAP.length + " phases complete";
+  }
+
+  document.getElementById("expandAll").addEventListener("click", function () {
+    Array.prototype.slice.call(phasesRoot.querySelectorAll("details.phase")).forEach(function (node) {
+      node.open = true;
+    });
+    openPhases = ROADMAP.map(function (phase) { return phase.num; });
+    persistOpen();
+  });
+
+  document.getElementById("collapseAll").addEventListener("click", function () {
+    Array.prototype.slice.call(phasesRoot.querySelectorAll("details.phase")).forEach(function (node) {
+      node.open = false;
+    });
+    openPhases = [];
+    persistOpen();
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", function () {
+    if (!window.confirm("Reset the whole checklist? All ticks and open/closed phases go back to defaults (only the confirmed items stay ticked).")) {
+      return;
+    }
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(OPEN_KEY);
+    } catch (err) {
+      /* ignore */
+    }
+    window.location.reload();
+  });
+
+  ROADMAP.forEach(function (phase) {
+    phasesRoot.appendChild(buildPhase(phase));
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
