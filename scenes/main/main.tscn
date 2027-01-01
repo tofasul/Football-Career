@@ -6,8 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://bd3ffdefav4rh" path="res://scenes/ball/ball.tscn" id="4_l3cfh"]
 [ext_resource type="PackedScene" uid="uid://g4koq6lobdgd" path="res://scenes/main/stadium.tscn" id="5_6q06x"]
 [ext_resource type="PackedScene" uid="uid://bn1vmjf0jv7io" path="res://scenes/main/teammate.tscn" id="6_ow5a4"]
-[ext_resource type="PackedScene" uid="uid://dlv3wai1pbo2l" path="res://scenes/players/opponent.tscn" id="7_hujxm"]
-[ext_resource type="PackedScene" uid="uid://cg3xr3k7i0lb1" path="res://opponent_teammate.tscn" id="8_yyfjg"]
 
 [node name="main" type="Node2D" unique_id=1552985160]
 
@@ -22,7 +20,3 @@
 [node name="ball" parent="." unique_id=1257856686 instance=ExtResource("4_l3cfh")]
 
 [node name="teammate" parent="." unique_id=454244017 instance=ExtResource("6_ow5a4")]
-
-[node name="opponent" parent="." unique_id=1715752625 instance=ExtResource("7_hujxm")]
-
-[node name="opponent2" parent="." unique_id=883347634 instance=ExtResource("8_yyfjg")]

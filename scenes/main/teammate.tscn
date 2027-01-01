@@ -8,8 +8,6 @@ radius = 16.0
 [node name="teammate" type="CharacterBody2D" unique_id=1301193448]
 position = Vector2(1150, 550)
 script = ExtResource("1_abf0e")
-shirt_number = null
-first_touch_control = null
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2011422448]
 shape = SubResource("CircleShape2D_g7b7a")
